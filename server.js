@@ -260,6 +260,14 @@ async function handle(req, res) {
       return send(req, res, 200, buf, MIME[name.split(".").pop()], { "Cache-Control": "public, max-age=31536000, immutable" });
     } catch (e) { return send(req, res, 404, "Topilmadi", "text/plain; charset=utf-8"); }
   }
+  if (isGet && p.startsWith("/img/")) {     // dizayn rasmlari (fonsiz taomlar)
+    const name = p.slice(5);
+    if (!/^(?:t\/)?[a-z0-9-]+\.(?:png|webp)$/.test(name)) return send(req, res, 404, "Topilmadi", "text/plain; charset=utf-8");
+    try {
+      const buf = await fsp.readFile(path.join(__dirname, "img", name));
+      return send(req, res, 200, buf, MIME[name.split(".").pop()], { "Cache-Control": "public, max-age=604800" });
+    } catch (e) { return send(req, res, 404, "Topilmadi", "text/plain; charset=utf-8"); }
+  }
   if (isGet && p === "/robots.txt") return send(req, res, 200, "User-agent: *\nDisallow: /admin\n", "text/plain; charset=utf-8");
 
   // Admin API
