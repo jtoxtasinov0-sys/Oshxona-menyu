@@ -5,45 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Milliy Taomlar — Menyu</title>
 <meta name="description" content="Milliy Taomlar restorani menyusi: osh, shashliklar, somsalar, suyuq ovqatlar, salatlar va ichimliklar.">
-<meta name="theme-color" content="#5A2F12">
+<meta name="theme-color" content="#34432A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Milliy Taomlar — Menyu">
 <meta property="og:description" content="Osh, shashlik, somsa, lag’mon va boshqa milliy taomlar. O’zbekcha · Русский · 한국어 · English">
 <meta property="og:image" content="https://images.pexels.com/photos/10522937/pexels-photo-10522937.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=630">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23C10505'/%3E%3Cpath d='M25 6c2 8 12 12 12 23a13 13 0 0 1-26 0c0-6 4-9 5-14 3 2 4 4 4 7 4-4 6-9 5-16z' fill='%23FFA61A'/%3E%3Cpath d='M25 25c1 4 5 5 5 10a6 6 0 0 1-12 0c0-4 5-5 7-10z' fill='%23FFE4AB'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2334432A'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M23 14a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm0 5c3 0 4 4 4 9s-1 9-4 9-4-4-4-9 1-9 4-9z'/%3E%3Cpath d='M26 14C27 6 34 4 43 4c-1 8-7 13-17 10z' fill='%2377B843'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Montserrat:ital,wght@0,500;0,700;1,600&family=Noto+Sans+KR:wght@500;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@500;600;700&family=Gowun+Batang&family=Noto+Sans+KR:wght@500;700&display=swap">
 <style>
-/* Uslub: plakat menyu — jigarrang fon, qizil / sariq / yashil qiya panellar, paneldan chiqib turgan likopchalar */
+/* Uslub: och qog'oz fon, palma barglari, yashil/sariq doiralar, ingichka ramkadan chiqib turgan likopchalar */
 :root{
-  --bg:#5A2F12;
-  --bg-d:#3A1C09;
-  --choco:#4A2209;
-  --red:#C10505;
-  --amber:#FFA61A;
-  --green:#ABB926;
-  --cream:#FFE4AB;
-  --paper:#FFF6E3;
-  --ink:#1A0E06;
-  --disp:"Sofia Sans Extra Condensed","Black Han Sans","Arial Narrow",sans-serif;
-  --sans:"Montserrat","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --paper:#F3F3F1;
+  --green:#34432A;
+  --green-d:#28351F;
+  --ink:#2B3624;
+  --text:#414C39;
+  --sage:#B9CDAE;
+  --leaf:#9CC99A;
+  --orange:#FBC665;
+  --beige:#F8DFB4;
+  --title:"Forum","Gowun Batang",Georgia,serif;
+  --sans:"Golos Text","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
   --nav-h:66px;
   --ease:cubic-bezier(.16,1,.3,1);
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{font-synthesis:none;-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg);scrollbar-color:var(--amber) var(--bg-d)}
+html{font-synthesis:none;-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper);scrollbar-color:var(--green) var(--paper)}
 html:lang(ko) body{word-break:keep-all}
-::selection{background:var(--amber);color:var(--ink)}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-body{
-  margin:0;min-height:100vh;color:var(--paper);
-  font:500 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;
-  background:url(img/grain.png) 0 0/160px,radial-gradient(130% 700px at 50% 120px,#87491D,transparent 75%),linear-gradient(#5A2F12,#54290E);
-}
+::selection{background:var(--green);color:#fff}
+:focus-visible{outline:3px solid #C97A12;outline-offset:3px}
+body{position:relative;margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;background:var(--paper) url(img/qogoz.webp) 0 0/320px}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
 button{-webkit-tap-highlight-color:transparent}
@@ -51,253 +47,224 @@ a{color:inherit}
 .wrap{width:100%;max-width:600px;margin:0 auto;padding:0 16px}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
-/* ---------- Tepa qism: logotip ---------- */
-.top{text-align:center;padding-top:max(16px,env(safe-area-inset-top))}
-.top h1{margin:0}
-.logo{display:block;width:min(100%,560px);height:auto;margin:0 auto;filter:drop-shadow(0 12px 14px rgba(25,10,0,.45))}
-.motto{margin:8px 0 0;font:italic 600 18px/1.35 var(--sans);color:var(--amber)}
-.status{display:inline-flex;align-items:center;gap:9px;margin:6px 0 18px;font-size:15.5px;font-weight:500;color:var(--cream)}
-.status i{flex:none;width:10px;height:10px;border-radius:50%;background:#C5DB2C}
-.status b{color:#fff;font-weight:700}
-.status.closed i{background:#FF6A4D}
+/* bezak: doira va palma (bo'lim chetidan chiqib turadi) */
+.top,.sec{position:relative;isolation:isolate}
+.sec::before{content:"";position:absolute;z-index:-2;width:min(74vw,430px);aspect-ratio:1;border-radius:50%;background:var(--sage);pointer-events:none}
+.deco::after,.sec::after{content:"";position:absolute;z-index:-1;width:min(46vw,350px);aspect-ratio:760/683;background:url(img/palma.webp) center/contain no-repeat;filter:drop-shadow(0 12px 9px rgba(40,53,31,.28));pointer-events:none}
+.deco{isolation:isolate;position:absolute;top:0;left:0;right:0;height:420px;overflow:hidden;pointer-events:none}
+.top{z-index:1}
+.deco::after{right:-62px;top:-46px;transform:rotate(168deg)}
+.sec:nth-of-type(3n+1)::before{right:calc(50% - 50vw - 110px);top:90px}
+.sec:nth-of-type(3n+1)::after{left:calc(50% - 50vw - 90px);bottom:-80px;transform:rotate(-22deg)}
+.sec:nth-of-type(3n+2)::before{left:calc(50% - 50vw - 120px);top:330px;background:var(--orange)}
+.sec:nth-of-type(3n+2)::after{right:calc(50% - 50vw - 88px);top:-44px;transform:scaleX(-1) rotate(-12deg)}
+.sec:nth-of-type(3n)::before{right:calc(50% - 50vw - 120px);bottom:-60px;background:var(--leaf)}
+.sec:nth-of-type(3n)::after{left:calc(50% - 50vw - 84px);top:-40px;transform:rotate(14deg)}
 
-.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin-bottom:12px;background:var(--bg-d);border-radius:16px}
-.langs button{height:46px;border:0;border-radius:12px;background:none;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--cream);white-space:nowrap;padding:0 4px;transition:background .2s,color .2s}
-.langs button[aria-pressed="true"]{background:var(--amber);color:var(--ink)}
-
+/* ---------- Tepa qism ---------- */
+.top{padding-top:0}
+.brand{display:flex;align-items:flex-start;gap:16px}
+.logo{flex:none;width:92px;height:auto;display:block}
+.brand > div{padding-top:22px;min-width:0}
+.top h1{margin:0;font:400 38px/1 var(--title);text-transform:uppercase;color:var(--green)}
+.motto{margin:8px 0 0;padding-top:8px;border-top:1.5px solid var(--green);font-size:15px;line-height:1.35;color:var(--text)}
+.status{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px 0 12px;font-size:15.5px;color:var(--text)}
+.status i{flex:none;width:10px;height:10px;border-radius:50%;background:#4E9A3F}
+.status b{color:var(--green);font-weight:700}
+.status.closed i{background:#C8452B}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin-bottom:10px;background:#fff;border:1.5px solid var(--green);border-radius:15px}
+.langs button{height:44px;border:0;border-radius:10px;background:none;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;padding:0 4px;transition:background .2s,color .2s}
+.langs button[aria-pressed="true"]{background:var(--green);color:#fff}
 .search{position:relative;display:block}
-.search > svg{position:absolute;left:17px;top:50%;width:21px;height:21px;transform:translateY(-50%);color:var(--choco);pointer-events:none}
-.search input{width:100%;height:54px;padding:0 50px;border-radius:16px;border:0;background:var(--paper);color:var(--ink);caret-color:var(--red);font-size:16.5px;font-weight:500;outline:none;-webkit-appearance:none;appearance:none}
-.search input::placeholder{color:#7A5A41;opacity:1}
+.search > svg{position:absolute;left:17px;top:50%;width:21px;height:21px;transform:translateY(-50%);color:var(--green);pointer-events:none}
+.search input{width:100%;height:55px;padding:0 50px;border-radius:15px;border:1.5px solid var(--green);background:#fff;caret-color:var(--green);font-size:16.5px;outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#66705F;opacity:1}
 .search input:placeholder-shown{padding-right:10px}
-.search input:focus{box-shadow:0 0 0 4px var(--amber)}
+.search input:focus{box-shadow:0 0 0 3px var(--sage)}
 .search input::-webkit-search-cancel-button{display:none}
-.search .clear{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:12px;background:none;display:grid;place-items:center;cursor:pointer;color:var(--choco)}
+.search .clear{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:12px;background:none;display:grid;place-items:center;cursor:pointer;color:var(--green)}
 .search .clear svg{width:17px;height:17px}
 
 /* ---------- Kategoriyalar ---------- */
 .sentinel{height:1px}
-.cats{position:sticky;top:0;z-index:30;margin-top:10px;transition:background .25s,box-shadow .25s}
-.cats.stuck{background:var(--bg-d);box-shadow:0 10px 22px -10px rgba(20,8,0,.7)}
+.cats{position:sticky;top:0;z-index:30;margin-top:8px;transition:box-shadow .25s}
+.cats.stuck{background:var(--paper) url(img/qogoz.webp) 0 0/320px;box-shadow:0 8px 18px -10px rgba(40,53,31,.4)}
 .cats-in{position:relative;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:1160px;margin:0 auto}
 .cats-in::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:8px;height:54px;padding:0 17px 0 6px;border:0;border-radius:16px;cursor:pointer;
-  background:#7A4219;color:var(--cream);font:800 23px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s,opacity .25s}
-.chip .pic{width:44px;height:44px}
-.chip.on{background:var(--amber);color:var(--ink)}
+.chip{flex:none;display:flex;align-items:center;gap:9px;height:54px;padding:0 17px 0 6px;border:1.5px solid var(--green);border-radius:15px;cursor:pointer;background:#fff;color:var(--green);font-weight:700;font-size:16.5px;white-space:nowrap;transition:background .25s,color .25s,opacity .25s}
+.chip .pic{width:42px;height:42px}
+.chip.on{background:var(--green);color:#fff}
 .chip.dim{opacity:.4}
 .chip:first-child{margin-left:auto}
 .chip:last-child{margin-right:auto}
 
 /* ---------- Bo'limlar ---------- */
 #menu{overflow-x:clip}
-.sec{padding-top:38px;scroll-margin-top:calc(var(--nav-h) - 14px)}
-.sec + .sec,.promo-wrap + .sec{padding-top:64px}
+.sec{padding-top:44px;padding-bottom:22px;scroll-margin-top:calc(var(--nav-h) - 18px)}
 .sec-hd{text-align:center}
-.sec-sub{margin:0 0 4px;font:italic 600 16px/1.35 var(--sans);color:var(--amber)}
-.sec-hd h2{margin:0;font:900 clamp(60px,18vw,76px)/.92 var(--disp);text-transform:uppercase;letter-spacing:.005em;color:var(--cream);text-wrap:balance;overflow-wrap:anywhere}
-html:lang(ko) .sec-hd h2{font-size:52px;line-height:1.1}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:46px;margin-top:44px}
+.sec-hd h2{display:inline-block;margin:0;padding:0 22px 6px;border-bottom:1.5px solid var(--green);font:400 clamp(44px,13vw,56px)/1.02 var(--title);text-transform:uppercase;color:var(--green);text-wrap:balance;overflow-wrap:anywhere}
+html:lang(ko) .sec-hd h2{font-size:42px;line-height:1.15}
+.sec-sub{margin:10px auto 0;max-width:34ch;font-size:16px;line-height:1.4;color:var(--text)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:46px;margin-top:46px}
 
-/* rasm */
 .pic{position:relative;flex:none;margin:0;isolation:isolate}
-.pic .ph{position:absolute;inset:0;margin:auto;width:42%;height:42%;z-index:0;color:var(--choco)}
+.pic .ph{position:absolute;inset:0;margin:auto;width:42%;height:42%;z-index:0;color:var(--green)}
 .pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
 .pic img.ok{opacity:1}
-/* fonsiz tayyor rasm bo'lmasa (masalan, admin paneldan yuklangan) — rasm oq likopcha ichida */
 .dishpic{width:100%;aspect-ratio:1}
-.pic.round{border-radius:50%;overflow:hidden;background:var(--paper);box-shadow:0 0 0 2px var(--paper)}
+/* tayyor fonsiz rasm bo'lmasa (masalan, admin paneldan yuklangan) — rasm likopcha ichida */
+.pic.round{border-radius:50%;overflow:hidden;background:#FBF6F0}
 .pic.round img{object-fit:cover}
-.dishpic.round{border:12px solid #FFFDF8;box-shadow:0 0 0 1px #DDD0BE}
+.dishpic.round{border:12px solid #FBF6F0;outline:2.5px solid #7E5533;outline-offset:-1px}
 /* "Rasm kesilmasin" belgisi qo'yilgan yuklama — butunligicha */
-.dishpic.whole{aspect-ratio:auto;min-height:120px;border:8px solid #FFFDF8;border-radius:20px;overflow:hidden;background:#FFFDF8}
-.dishpic.whole img{height:auto;border-radius:12px}
+.dishpic.whole{aspect-ratio:auto;min-height:110px;border:6px solid #fff;border-radius:16px;overflow:hidden;background:#fff}
+.dishpic.whole img{height:auto;border-radius:10px}
 
-/* ---------- Taom paneli ---------- */
-.card{position:relative;container-type:inline-size;--c:var(--red);--t:var(--cream);--b:#FFF3DC;--pc:var(--amber);--pt:var(--ink)}
-.c1{--c:var(--amber);--t:var(--choco);--b:#3B1B07;--pc:var(--red);--pt:#FFF3DC}
-.c2{--c:var(--green);--t:#2C3104;--b:#262A05;--pc:var(--red);--pt:#FFF3DC}
-/* qiya chetlar: matn tomoni baland, likopcha tomoni past */
-.card::before{content:"";position:absolute;inset:0;border-radius:24px;background:var(--c);outline:1px solid transparent;transform:perspective(380px) rotateY(5deg);transform:perspective(100cqw) rotateY(5deg)}
-.card.flip::before{transform:perspective(380px) rotateY(-5deg);transform:perspective(100cqw) rotateY(-5deg)}
-.in-card{position:relative;display:grid;grid-template-columns:41% 59%;grid-template-rows:1fr auto auto;padding:20px 0 22px;min-height:290px}
-.flip .in-card{grid-template-columns:59% 41%}
-.txt{grid-area:1/1;position:relative;z-index:3;padding-left:18px;min-width:0}
-.flip .txt{grid-area:1/2;padding:0 18px 0 0;text-align:right}
-.orig{display:block;margin:0 0 4px;font-size:13.5px;line-height:1.25;font-weight:700;color:var(--b)}
-.card h3{margin:0;font:900 40px/.92 var(--disp);font-size:min(46px,11.4cqw,calc(74cqw / var(--w,7)));text-transform:uppercase;color:var(--t);overflow-wrap:break-word}
-html:lang(ko) .card h3{font-size:min(38px,8.4cqw,calc(38cqw / var(--w,4)));line-height:1.08}
-.dish{grid-area:1/2/3/3;position:relative;z-index:1;align-self:center;width:106%;margin:-42px 0 0 0}
-.flip .dish{grid-area:1/1/3/2;margin-left:-6%}
-.card h3{margin-right:-12px}
-.card.flip h3{margin:0 0 0 -12px}
-.mini .card h3{margin:0!important}
-.dish .dishpic{filter:drop-shadow(0 14px 12px rgba(40,12,0,.36))}
-.price{grid-area:2/1;position:relative;z-index:2;justify-self:end;align-self:end;margin:10px -14px 4px 0;width:104px;height:104px;border-radius:50%;background:var(--pc);color:var(--pt);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 14px -6px rgba(40,12,0,.5)}
-.flip .price{grid-area:2/2;justify-self:start;margin:10px 0 4px -14px}
-.price span{font:800 17px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
-.price b{font:900 32px/1 var(--disp);white-space:nowrap}
-.price small{font:700 .5em/1 var(--sans);margin:0 -1px}
-html:lang(ko) .price b{font-size:27px}
-html:lang(ko) .price span{font-size:15px;margin-bottom:3px}
-.desc{grid-area:3/1/4/3;position:relative;z-index:2;margin:12px 18px 0;font:italic 600 16px/1.42 var(--sans);color:var(--b);text-wrap:pretty}
-.flip .desc{text-align:right}
+/* ---------- Taom: ingichka ramka, undan chiqib turgan likopcha ---------- */
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:0 4px;border:1.5px solid var(--green);z-index:-1}
+.in-card{display:grid;grid-template-columns:52% 48%;grid-template-rows:1fr auto 1fr;min-height:204px;padding:18px 0}
+.flip .in-card{grid-template-columns:48% 52%}
+.dish{grid-area:1/1/4/2;position:relative;align-self:center;width:106%;margin:-34px 0 -34px -4.5%}
+.flip .dish{grid-area:1/2/4/3;margin-left:-1.5%}
+.dish .dishpic{filter:drop-shadow(0 14px 11px rgba(30,30,20,.36))}
+.acc{position:absolute;z-index:-1;width:50%;right:-15%;bottom:-5%;filter:drop-shadow(0 7px 5px rgba(30,30,20,.28))}
+.flip .acc{right:auto;left:-15%;transform:scaleX(-1)}
+.txt,.desc,.price{grid-column:2;position:relative;z-index:2;text-align:center;padding:0 12px 0 14px;min-width:0}
+.flip :is(.txt,.desc,.price){grid-column:1;padding:0 14px 0 12px}
+.txt{grid-row:1;align-self:end}
+.orig{display:block;margin-bottom:4px;font-size:14px;line-height:1.25;font-weight:600;color:var(--text)}
+.card h3{display:inline-block;max-width:100%;margin:0;padding:8px 12px;border-radius:14px;background:var(--green);color:#fff;font:700 17.5px/1.18 var(--sans);font-size:min(17.5px,calc(38vw / var(--w,8)));text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+.desc{grid-row:2;margin:9px 0 0;font-size:16px;line-height:1.36;font-weight:600;color:var(--text);text-wrap:balance}
+.price{grid-row:3;align-self:start;margin-top:9px}
+.price span{display:block;font-size:14.5px;line-height:1.3;color:var(--text)}
+.price b{display:inline-block;margin-top:3px;padding:6px 12px;border-radius:13px;background:var(--beige);color:#14180F;font-weight:700;font-size:21px;line-height:1.2;white-space:nowrap}
+.price small{font-size:.72em;font-weight:600}
 
-.tag{position:absolute;top:3%;right:7%;z-index:3;padding:6px 12px 5px;border-radius:10px;font:800 19px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;background:var(--ink);color:var(--cream);transform:rotate(5deg)}
-.flip .tag{right:auto;left:7%;transform:rotate(-5deg)}
-.ribbon{position:absolute;top:-17px;left:16px;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:8px 14px 7px 11px;border-radius:11px;background:var(--ink);color:var(--amber);font:800 19px/1 var(--disp);letter-spacing:.025em;text-transform:uppercase;white-space:nowrap}
-.flip .ribbon{left:auto;right:16px}
-.ribbon svg{width:16px;height:16px}
-.feat .in-card{padding-top:32px}
-
-/* ---------- Ichimliklar: kichik sariq qutilar ---------- */
-.grid.mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:78px 14px;margin-top:88px}
-.mini .card{--c:var(--amber);--t:var(--choco);--b:#3B1B07;--pc:var(--red);--pt:#FFF3DC;display:flex}
-.mini .card::before{transform:none;border-radius:20px}
-.mini .in-card{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;padding:0 14px 18px;text-align:center}
-.mini .dish{width:100%;height:176px;margin:-62px 0 10px;align-self:center}
-.mini .dishpic{height:100%;aspect-ratio:auto}
-.mini .dishpic.round{width:176px;max-width:100%;height:auto;aspect-ratio:1;margin:0 auto}
-.mini .dishpic.whole{height:auto;max-height:176px}
-.mini .txt,.mini .flip .txt{padding:0;text-align:center}
-.mini .card h3{font-size:min(35px,calc(165cqw / var(--w,7)))}
-html:lang(ko) .mini .card h3{font-size:28px}
-.mini .price{position:absolute;left:-6px;top:-52px;margin:0;width:88px;height:88px;z-index:3}
-.mini .price b{font-size:29px}
-.mini .price span{font-size:15.5px}
-html:lang(ko) .mini .price b{font-size:23px}
-.mini .desc,.mini .flip .desc{margin:8px 0 0;font-size:15px;line-height:1.4;text-align:center}
-.mini .tag{top:auto;bottom:0;right:0;left:auto}
-.mini .ribbon{top:auto;bottom:-15px;left:12px;right:auto}
-.mini .card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 7px);justify-self:center}
+.tag{position:absolute;top:2%;left:3%;z-index:3;padding:5px 11px;border-radius:10px;background:var(--orange);color:#2B2208;font-size:14.5px;line-height:1.2;font-weight:700}
+.flip .tag{left:auto;right:5%}
+.ribbon{position:absolute;top:-16px;right:18px;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:11px;background:var(--orange);color:#2B2208;font-size:14.5px;line-height:1.2;font-weight:700;white-space:nowrap}
+.flip .ribbon{right:auto;left:18px}
+.ribbon svg{width:14px;height:14px}
+.feat .in-card{padding-top:28px}
 
 /* tugagan taom */
-.stamp{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%) rotate(-8deg);padding:10px 18px 8px;border-radius:12px;background:var(--ink);color:#fff;font:900 30px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
-.card.off{--c:#8A7565!important;--t:#FFF6E3!important;--b:#FFF9EE!important;--pc:#4B3A2E!important;--pt:#F3E7D8!important}
-.off .pic img{filter:grayscale(1) contrast(.9)}
-
-.mini .stamp{top:78%;font-size:26px}
+.stamp{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%) rotate(-8deg);padding:8px 16px;border-radius:12px;background:var(--green-d);color:#fff;font-weight:700;font-size:20px;line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.off .pic img{filter:grayscale(1) contrast(.88) brightness(1.08)}
+.off .acc{display:none}
+.off h3{background:#6B7066}
+.off .price b{background:#DEDED9;color:#50554B}
 
 /* maxsus taklif */
-.promo{position:relative;margin-top:74px;border-radius:24px;padding:24px 156px 24px 20px;min-height:150px;background:var(--green);color:#262A05}
-.promo b{display:block;font:900 35px/.95 var(--disp);text-transform:uppercase;color:#2C3104;text-wrap:balance}
-html:lang(ko) .promo b{font-size:25px;line-height:1.15}
-.promo span{display:block;margin-top:9px;font:italic 600 16px/1.35 var(--sans)}
-.promo .pic{position:absolute;right:4px;bottom:14px;width:158px;height:150px;filter:drop-shadow(0 12px 10px rgba(40,20,0,.35))}
+.promo{position:relative;margin-top:40px;border-radius:22px;padding:26px 158px 26px 20px;min-height:146px;background:var(--green);color:#E4EBDD}
+.promo b{display:block;font:400 28px/1.08 var(--title);color:#fff;text-wrap:balance}
+html:lang(ko) .promo b{font-size:22px;line-height:1.25}
+.promo span{display:block;margin-top:9px;font-size:16px;line-height:1.35}
+.promo .pic{position:absolute;right:8px;bottom:10px;width:150px;height:158px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4)) brightness(1.15)}
 
-.empty{margin:48px 0 10px;text-align:center;color:var(--cream);font-size:17px}
-.empty b{display:block;font:900 44px/1 var(--disp);text-transform:uppercase;margin-bottom:8px}
+.empty{margin:48px 0 10px;text-align:center;color:var(--text);font-size:17px}
+.empty b{display:block;font:400 34px/1.1 var(--title);color:var(--green);margin-bottom:8px}
 
 /* ---------- Pastki qism ---------- */
-.foot{margin-top:76px;padding:44px 0 max(30px,env(safe-area-inset-bottom));background:var(--bg-d)}
-.foot-motto{margin:0;text-align:center;font:900 clamp(42px,12vw,64px)/.95 var(--disp);text-transform:uppercase;color:var(--cream);text-wrap:balance}
-html:lang(ko) .foot-motto{font-size:34px;line-height:1.15}
-.note{margin:10px 0 0;text-align:center;font:italic 600 16px/1.4 var(--sans);color:var(--amber)}
+.foot{position:relative;margin-top:60px;padding:44px 0 max(30px,env(safe-area-inset-bottom));background:var(--green);color:#fff}
+.foot-motto{margin:0;text-align:center;font:400 clamp(34px,10vw,52px)/1.05 var(--title);text-wrap:balance}
+html:lang(ko) .foot-motto{font-size:28px;line-height:1.25}
+.note{margin:12px 0 0;text-align:center;font-size:16px;color:var(--beige)}
 .info{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:20px}
 .info li{display:flex;gap:14px;align-items:center}
-.info .ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.info .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sage);color:var(--green-d)}
 .info .ic svg{width:22px;height:22px}
-.info div span{display:block;font-size:14.5px;color:var(--cream)}
-.info b,.info a{display:block;font-size:18px;line-height:1.35;font-weight:700;text-decoration:none;color:#fff}
+.info div span{display:block;font-size:14.5px;color:#D3DECA}
+.info b,.info a{display:block;font-size:18px;line-height:1.35;font-weight:600;text-decoration:none;color:#fff}
 .foot-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.foot-btns a{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;border-radius:16px;font:800 25px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;transition:background .2s}
-.foot-btns svg{width:21px;height:21px}
-.btn-a{background:var(--amber);color:var(--ink)}
-.btn-r{background:var(--red);color:#fff}
-.copy{margin:26px 0 0;text-align:center;font-size:14px;color:#D2B08F}
+.foot-btns a{display:flex;align-items:center;justify-content:center;gap:9px;height:56px;border-radius:15px;font-size:17px;font-weight:700;text-decoration:none;transition:background .2s}
+.foot-btns svg{width:20px;height:20px}
+.btn-a{background:var(--orange);color:#2B2208}
+.btn-r{background:#fff;color:var(--green)}
+.copy{margin:26px 0 0;text-align:center;font-size:14px;color:#BFCBB5}
 
-.totop{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;
-  background:var(--ink);color:var(--amber);box-shadow:0 8px 18px -6px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s var(--ease),visibility .3s}
+.totop{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border:2px solid #fff;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:var(--green);color:#fff;box-shadow:0 8px 16px -6px rgba(30,40,20,.6);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s var(--ease),visibility .3s}
 .totop.show{opacity:1;visibility:visible;transform:none}
 .totop svg{width:22px;height:22px}
 
 /* Likopcha dumalab joyiga keladi */
-.rv .dish{transform:translateX(26%) rotate(38deg);transition:transform .95s var(--ease)}
-.rv.flip .dish{transform:translateX(-26%) rotate(-38deg)}
-.mini .rv .dish{transform:translateY(34px)!important}
-.rv.in .dish,.mini .rv.in .dish{transform:none!important}
+.rv .dish{transform:translateX(-22%) rotate(-32deg);transition:transform .95s var(--ease)}
+.rv.flip .dish{transform:translateX(22%) rotate(32deg)}
+.rv.in .dish{transform:none!important}
 
 @media (max-width:359px){
   .langs button{font-size:13px}
-  .price{width:92px;height:92px}
-  .price b{font-size:30px}
-  .mini .price{width:78px;height:78px}
+  .top h1{font-size:32px}
+  .card h3{padding:7px 9px}
+  .price b{font-size:18.5px;padding:6px 9px}
+  .txt,.desc,.price{padding:0 9px!important}
+  .desc{font-size:15px}
 }
-
-/* ---------- Planshet ---------- */
+/* ---------- Planshet va kompyuter: likopcha · nom · narx — bir qatorda ---------- */
 @media (min-width:720px){
-  .wrap{max-width:860px;padding-left:36px;padding-right:36px}
-  .top{padding-top:28px}
-  .motto{font-size:22px}
-  .tools{display:grid;grid-template-columns:auto 1fr;gap:12px;text-align:left}
+  .wrap{max-width:900px;padding-left:36px;padding-right:36px}
+  .logo{width:132px}
+  .brand{gap:32px}
+  .brand > div{padding-top:38px}
+  .top h1{font-size:70px}
+  .motto{font-size:18px;margin-top:12px;padding-top:12px}
+  .status{justify-content:flex-start;margin:26px 0 14px}
+  .tools{display:grid;grid-template-columns:auto 1fr;gap:12px}
   .langs{display:flex;margin:0}
   .langs button{padding:0 16px}
-  .sec-hd h2{font-size:104px}
-  html:lang(ko) .sec-hd h2{font-size:72px}
-  .sec-sub{font-size:20px}
-  .grid{gap:60px;margin-top:62px}
-  .card::before{border-radius:32px}
-  /* keng panel: matn bir tomonda, likopcha ikkinchi tomonda — plakatdagidek */
-  .grid:not(.mini) .in-card{grid-template-columns:52% 48%;grid-template-rows:1.1fr .9fr;min-height:330px;padding:44px 0}
-  .grid:not(.mini) .flip .in-card{grid-template-columns:48% 52%}
-  .grid:not(.mini) .txt{padding:0 90px 0 44px;align-self:end}
-  .grid:not(.mini) .flip .txt{padding:0 44px 0 90px}
-  .card h3{font-size:min(62px,calc(68cqw / var(--w,7)))}
-  html:lang(ko) .card h3{font-size:46px}
-  .orig{font-size:16px}
-  .grid:not(.mini) .desc{grid-area:2/1;margin:14px 90px 0 44px;font-size:18px}
-  .grid:not(.mini) .flip .desc{grid-area:2/2;margin:14px 44px 0 90px}
-  .grid:not(.mini) .dish{grid-area:1/2/3/3;width:100%;max-width:400px;margin:-76px 0 -40px;justify-self:center}
-  .grid:not(.mini) .flip .dish{grid-area:1/1/3/2}
-  .grid:not(.mini) .price{grid-area:1/2/3/3;justify-self:start;align-self:center;width:128px;height:128px;margin:0 0 0 -58px}
-  .grid:not(.mini) .flip .price{grid-area:1/1/3/2;justify-self:end;margin:0 -58px 0 0}
-  .grid:not(.mini) .price b{font-size:38px}
-  .grid:not(.mini) .price span{font-size:21px}
-  html:lang(ko) .grid:not(.mini) .price b{font-size:34px}
-  .ribbon{left:44px;font-size:23px;top:-20px;padding:9px 16px 8px 13px}
-  .flip .ribbon{right:44px}
-  .tag{font-size:23px}
-  .grid.mini{grid-template-columns:repeat(6,minmax(0,1fr));gap:96px 22px;margin-top:100px}
-  .mini .card,.mini .card:last-child:nth-child(odd){grid-column:span 2;width:auto;justify-self:stretch}
-  .mini .card:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
-  .mini .card:last-child:nth-child(3n+1){grid-column:3/span 2}
-  .promo{margin-top:92px;padding:36px 300px 36px 44px;min-height:180px}
-  .promo b{font-size:54px}
-  html:lang(ko) .promo b{font-size:38px}
+  .deco::after{width:220px;top:-56px;right:-84px}
+  .sec{padding-top:64px;padding-bottom:36px}
+  .sec-hd h2{font-size:74px;padding:0 44px 8px}
+  html:lang(ko) .sec-hd h2{font-size:58px}
+  .sec-sub{font-size:18px;max-width:none}
+  .grid{gap:78px;margin-top:78px}
+  .card::before{inset:0 20px}
+  .in-card,.feat .in-card{grid-template-columns:37% 38% 25%;min-height:216px;padding:26px 0}
+  .flip .in-card{grid-template-columns:25% 38% 37%}
+  .dish{width:100%;margin:-66px 0}
+  .flip .dish{grid-area:1/3/4/4;margin-left:0}
+  .acc{width:44%;right:-13%}
+  .flip .acc{left:-13%}
+  .txt,.desc{padding:0 10px 0 26px}
+  .flip :is(.txt,.desc){grid-column:2;padding:0 26px 0 10px}
+  .card h3{font-size:22px;padding:10px 20px}
+  .desc{grid-row:2/4;font-size:18px;margin-top:12px}
+  .txt{grid-row:1;align-self:end}
+  .in-card{grid-template-rows:.8fr auto 1fr}
+  .price,.flip .price{grid-area:1/3/4/4;align-self:center;margin:0 28px 0 0;padding:0 0 0 8px;border-left:1.5px solid var(--green)}
+  .flip .price{grid-area:1/1/4/2;margin:0 0 0 28px;padding:0 8px 0 0;border-left:0;border-right:1.5px solid var(--green)}
+  .price span{font-size:17px}
+  .price b{font-size:20px;margin-top:7px;padding:7px 10px}
+  .sec::after{width:270px}
+  .ribbon{right:50px;font-size:16px;top:-18px}
+  .flip .ribbon{left:50px}
+  .tag{font-size:16.5px}
+  .promo{margin-top:56px;padding:40px 320px 40px 48px;min-height:180px}
+  .promo b{font-size:42px}
+  html:lang(ko) .promo b{font-size:32px}
   .promo span{font-size:19px}
-  .promo .pic{right:36px;width:240px;height:210px}
+  .promo .pic{right:40px;width:250px;height:220px}
   .info{grid-template-columns:repeat(3,1fr)}
-  .foot-btns{grid-template-columns:repeat(2,240px);justify-content:center;margin-top:36px}
+  .foot-btns{grid-template-columns:repeat(2,230px);justify-content:center;margin-top:36px}
 }
-/* ---------- Kompyuter ---------- */
 @media (min-width:1100px){
-  .wrap{max-width:1130px}
-  .logo{width:700px}
-  .tools{max-width:860px;margin:0 auto}
-  .sec-hd h2{font-size:120px}
-  .grid{gap:76px;margin-top:80px}
-  .card::before{border-radius:38px}
-  .grid:not(.mini) .in-card{min-height:390px}
-  .card h3{font-size:min(84px,calc(68cqw / var(--w,7)))}
-  .mini .card h3{font-size:min(44px,calc(165cqw / var(--w,7)))}
-  html:lang(ko) .card h3{font-size:60px}
-  .grid:not(.mini) .txt{padding-left:64px;padding-right:110px}
-  .grid:not(.mini) .flip .txt{padding-right:64px;padding-left:110px}
-  .grid:not(.mini) .desc{font-size:20px;margin-left:64px;margin-right:110px}
-  .grid:not(.mini) .flip .desc{margin-right:64px;margin-left:110px}
-  .grid:not(.mini) .dish{max-width:480px}
-  .grid:not(.mini) .price{width:146px;height:146px}
-  .grid:not(.mini) .price b{font-size:44px}
-  .grid:not(.mini) .price span{font-size:24px}
+  .wrap{max-width:1080px}
+  .top h1{font-size:84px}
+  .deco::after{width:440px;top:-90px;right:-70px}
+  .sec::before{width:520px}
+  .sec::after{width:420px}
+  .sec-hd h2{font-size:86px}
+  .in-card,.feat .in-card{min-height:240px}
+  .card h3{font-size:25px}
+  .desc{font-size:20px}
+  .price b{font-size:27px;padding:8px 14px}
 }
 @media (hover:hover) and (pointer:fine){
-  .card:not(.off):not(.mini *) .in-card:hover .dishpic{transform:rotate(6deg)}
   .dishpic{transition:transform .8s var(--ease)}
-  .chip:not(.on):hover{background:#92521F}
-  .langs button:not([aria-pressed="true"]):hover{background:#5A2F12}
-  .btn-a:hover{background:#FFBC4D}
-  .btn-r:hover{background:#DA1414}
+  .card:not(.off) .in-card:hover .dishpic{transform:rotate(6deg)}
+  .chip:not(.on):hover,.langs button:not([aria-pressed="true"]):hover{background:#E3ECDC}
+  .btn-a:hover{background:#FFD484}
+  .btn-r:hover{background:#E9F0E4}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -321,33 +288,22 @@ html:lang(ko) .foot-motto{font-size:34px;line-height:1.15}
   <symbol id="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
 </svg>
 
+<div class="deco" aria-hidden="true"></div>
 <header class="top wrap" id="top">
-  <h1>
-    <svg class="logo" viewBox="-40 -172 969 246" role="img" aria-label="Milliy Taomlar">
-      <defs>
-        <path id="lt" d="M48.1 -103Q36.8 -99.3 30.5 -90.7Q24.3 -82 24.3 -69.3Q24.3 -63.6 25.4 -61.5Q26.4 -59.4 26.4 -58.9Q10.3 -58.9 10.3 -72.6Q10.3 -81.9 17.5 -91.3Q24.6 -100.6 35.8 -106.6Q46.9 -112.5 58 -112.5Q63.6 -112.5 69.5 -110.4L66 -31.3L99 -110.4H120.6L104.8 0H83.2L92.8 -67.3L64.6 0H44.1L47.1 -67.6L22.1 0H10ZM131.2 -95Q131.2 -99.9 134.7 -103.4Q138.2 -107 143.1 -107Q148.1 -107 151.6 -103.4Q155.1 -99.9 155.1 -95Q155.1 -90 151.6 -86.5Q148.1 -83.1 143.1 -83.1Q138.2 -83.1 134.7 -86.5Q131.2 -90 131.2 -95ZM116.8 -17.1Q116.8 -20.8 118 -26.8L128.2 -75H149.8L139.1 -24Q138.4 -21.8 138.4 -19.2Q138.4 -16.2 139.9 -14.9Q141.3 -13.7 144.6 -13.7Q148.9 -13.7 152.7 -17.3Q156.4 -21 158.1 -26.8H164.4Q158.8 -10.7 150.1 -4.9Q141.4 0.9 132.9 0.9Q125.7 0.9 121.3 -3.6Q116.8 -8.1 116.8 -17.1ZM156.9 -17.1Q156.9 -20.8 158.1 -26.8L174.2 -102L196.3 -105L179.1 -24Q178.5 -21.8 178.5 -19.2Q178.5 -16.2 179.9 -14.9Q181.3 -13.7 184.7 -13.7Q189 -13.7 192.8 -17.3Q196.5 -21 198.1 -26.8H204.4Q198.9 -10.7 190.2 -4.9Q181.5 0.9 172.9 0.9Q165.8 0.9 161.3 -3.6Q156.9 -8.1 156.9 -17.1ZM196.9 -17.1Q196.9 -20.8 198.1 -26.8L214.2 -102L236.4 -105L219.1 -24Q218.5 -21.8 218.5 -19.2Q218.5 -16.2 220 -14.9Q221.4 -13.7 224.7 -13.7Q229 -13.7 232.8 -17.3Q236.5 -21 238.2 -26.8H244.5Q238.9 -10.7 230.2 -4.9Q221.5 0.9 213 0.9Q205.8 0.9 201.4 -3.6Q196.9 -8.1 196.9 -17.1ZM251.4 -95Q251.4 -99.9 254.8 -103.4Q258.3 -107 263.2 -107Q268.2 -107 271.7 -103.4Q275.2 -99.9 275.2 -95Q275.2 -90 271.7 -86.5Q268.2 -83.1 263.2 -83.1Q258.3 -83.1 254.8 -86.5Q251.4 -90 251.4 -95ZM237 -17.1Q237 -20.8 238.2 -26.8L248.4 -75H270L259.2 -24Q258.6 -21.8 258.6 -19.2Q258.6 -16.2 260 -14.9Q261.4 -13.7 264.8 -13.7Q269.1 -13.7 272.8 -17.3Q276.6 -21 278.2 -26.8H284.6Q279 -10.7 270.3 -4.9Q261.6 0.9 253 0.9Q245.8 0.9 241.4 -3.6Q237 -8.1 237 -17.1ZM284.9 22.9Q284.9 14.4 291.8 9.2Q298.6 4 309.3 0.6L311.1 -7.5Q306.8 -2.7 302.2 -0.9Q297.8 0.9 293.1 0.9Q285.9 0.9 281.5 -3.6Q277.1 -8.1 277.1 -17.1Q277.1 -20.8 278.2 -26.8L288.4 -75H310.1L299.2 -24Q298.8 -22.2 298.8 -20.2Q298.8 -13.7 303.3 -13.7Q307.2 -13.7 310.2 -17Q313.2 -20.4 315 -25.9L325.5 -75H347.1L332.2 -5.4Q339.4 -7.8 343.8 -12.6Q348.1 -17.4 351.1 -26.8H357.4Q353.4 -13.5 346.5 -7.3Q339.6 -1.1 330.9 1.2L328.6 12Q325.6 26.6 318.3 32Q310.9 37.5 301.6 37.5Q294.4 37.5 289.6 33.8Q284.9 30 284.9 22.9ZM306.9 12.4 307.8 8.1Q293.1 13.5 293.1 20.8Q293.1 22.8 294.5 24.3Q295.8 25.8 298.2 25.8Q300.8 25.8 303.1 22.4Q305.6 18.9 306.9 12.4ZM428.6 -99.3H426.8Q413.4 -99.3 406 -92.6Q398.6 -86 398.6 -69Q398.6 -63.4 399.6 -61.3Q400.6 -59.1 400.6 -58.8Q392.6 -58.8 388.6 -62.2Q384.6 -65.5 384.6 -73.3Q384.6 -84 389.8 -92.8Q395.1 -101.5 406.6 -106.9Q418.1 -112.3 435.8 -112.3Q445.6 -112.3 457 -110.5Q466.6 -108.9 474.1 -108.9Q483.8 -108.9 491.5 -112Q491.2 -102.3 486.6 -97.7Q481.9 -93 472.8 -93Q468 -93 463.2 -93.8Q458.4 -94.5 449.5 -96.3L428.8 0H407.2ZM453.9 -23.2Q453.9 -34.4 458.3 -46.6Q462.7 -58.8 471.5 -67.3Q480.3 -75.8 492.4 -75.8Q498.6 -75.8 501.6 -73.7Q504.6 -71.5 504.6 -68.1V-67L506.2 -75H527.8L517 -24Q516.4 -21.8 516.4 -19.2Q516.4 -12.8 522.6 -12.8Q526.8 -12.8 529.9 -16.6Q532.9 -20.6 534.8 -26.8H541Q535.5 -10.7 527.3 -4.9Q519.1 0.9 510.9 0.9Q504.6 0.9 500.8 -2.6Q496.9 -6.1 496.2 -12.9Q491.8 -6.8 486.5 -2.9Q481.2 0.9 473.8 0.9Q465.3 0.9 459.6 -4.9Q453.9 -10.8 453.9 -23.2ZM496 -26.8 503.2 -60.8Q503.2 -62.7 501.7 -64.6Q500.2 -66.5 497.1 -66.5Q491.1 -66.5 486.3 -59.5Q481.5 -52.5 478.8 -42.7Q476.1 -32.9 476.1 -25.3Q476.1 -17.8 478.3 -15.8Q480.4 -13.7 483.6 -13.7Q487.3 -13.7 491 -17.2Q494.7 -20.7 496 -26.8ZM532.6 -23.1Q532.6 -33.3 536.8 -45.8Q541 -58.2 550.3 -67.3Q559.6 -76.3 573.8 -76.3Q593 -76.3 593 -52.4V-52.2Q593.4 -52 594.6 -52Q599.5 -52 606 -54.7Q612.5 -57.3 617.7 -61L619 -57Q614.7 -52.4 607.7 -49.1Q600.8 -45.9 592.5 -44.5Q591.3 -30.9 586.3 -20.7Q581.4 -10.5 573.6 -5Q565.8 0.6 556.6 0.6Q545.5 0.6 539.1 -5.1Q532.6 -10.8 532.6 -23.1ZM580 -44.1Q576 -45 576 -50.4Q576 -56.5 580.6 -58.5Q580.4 -63.4 579.2 -65.3Q578 -67.2 575 -67.2Q570 -67.2 565.4 -60Q560.7 -52.8 557.9 -42.8Q555 -32.7 555 -25.1Q555 -17.8 556.6 -15.4Q558.3 -12.9 562.6 -12.9Q566.2 -12.9 569.9 -17Q573.5 -21.1 576.2 -28.3Q578.9 -35.4 580 -44.1ZM674.1 -16.1Q674.1 -19.2 674.9 -23.2Q675.6 -27.1 676.4 -30.9Q677.2 -34.6 677.6 -35.7Q678.8 -40.9 679.8 -46Q680.9 -51.1 680.9 -54.3Q680.9 -61.9 675.5 -61.9Q671.6 -61.9 668.6 -58.1Q665.6 -54.3 663.8 -48.1L653.6 0H632L642.9 -51.8Q643.4 -53.5 643.4 -55.5Q643.4 -62.1 638.9 -62.1Q634.6 -62.1 631.6 -58.3Q628.5 -54.4 626.7 -48.1L616.5 0H594.9L610.8 -75H632.4L630.8 -67.2Q638.4 -75.8 649.1 -75.8Q662.2 -75.8 664.5 -62.8Q672.8 -75.6 685.4 -75.6Q693 -75.6 697.5 -71.4Q702 -67.2 702 -58.6Q702 -54.3 701 -49Q699.9 -43.6 698 -36Q696.8 -31.3 695.8 -26.9Q694.8 -22.5 694.8 -19.9Q694.8 -16.9 696.2 -15.3Q697.5 -13.7 700.8 -13.7Q705.3 -13.7 708 -16.9Q710.7 -20.1 713.4 -26.8H719.7Q714.1 -10.3 706.9 -4.7Q699.6 0.9 691.8 0.9Q682.6 0.9 678.4 -4Q674.1 -8.8 674.1 -16.1ZM712.2 -17.1Q712.2 -20.8 713.4 -26.8L729.4 -102L751.6 -105L734.4 -24Q733.8 -21.8 733.8 -19.2Q733.8 -16.2 735.2 -14.9Q736.6 -13.7 739.9 -13.7Q744.3 -13.7 748 -17.3Q751.8 -21 753.4 -26.8H759.8Q754.2 -10.7 745.5 -4.9Q736.8 0.9 728.2 0.9Q721 0.9 716.6 -3.6Q712.2 -8.1 712.2 -17.1ZM751.5 -23.2Q751.5 -34.4 755.9 -46.6Q760.3 -58.8 769.1 -67.3Q777.9 -75.8 790 -75.8Q796.2 -75.8 799.2 -73.7Q802.2 -71.5 802.2 -68.1V-67L803.8 -75H825.4L814.6 -24Q814 -21.8 814 -19.2Q814 -12.8 820.2 -12.8Q824.4 -12.8 827.5 -16.6Q830.5 -20.6 832.3 -26.8H838.6Q833.1 -10.7 824.9 -4.9Q816.7 0.9 808.5 0.9Q802.2 0.9 798.4 -2.6Q794.5 -6.1 793.8 -12.9Q789.4 -6.8 784.1 -2.9Q778.8 0.9 771.4 0.9Q762.9 0.9 757.2 -4.9Q751.5 -10.8 751.5 -23.2ZM793.6 -26.8 800.8 -60.8Q800.8 -62.7 799.3 -64.6Q797.8 -66.5 794.7 -66.5Q788.7 -66.5 783.9 -59.5Q779.1 -52.5 776.4 -42.7Q773.7 -32.9 773.7 -25.3Q773.7 -17.8 775.9 -15.8Q778 -13.7 781.2 -13.7Q784.9 -13.7 788.6 -17.2Q792.3 -20.7 793.6 -26.8ZM842.5 -75H864.1L862.2 -65.7Q867.3 -70.2 871.4 -72.6Q875.5 -75 880.3 -75Q885.1 -75 887.9 -71.7Q890.7 -68.4 890.7 -63.8Q890.7 -59.4 887.8 -56.1Q885 -52.8 879.9 -52.8Q876.6 -52.8 875.5 -54.4Q874.3 -55.9 873.7 -58.9Q873.3 -60.9 872.8 -61.8Q872.4 -62.7 871.2 -62.7Q868 -62.7 865.9 -61.4Q863.7 -60.1 860.2 -57L848.2 0H826.6Z"/>
-        <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="-112" x2="0" y2="20"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#D9CFC4"/></linearGradient>
-        <!-- do'ppi -->
-        <g id="doppi"><path d="M-44 0-34-37Q0-52 34-37L44 0Q0 13-44 0z"/></g>
-        <path id="flame" d="M2-52C5-36 19-28 19-9A18.500 18.500 0 0 1-18-9C-18-19-11-24-10-34-5-31-3-27-3-22 3-29 5-39 2-52z"/>
-      </defs>
-      <g stroke-linejoin="round" stroke-linecap="round">
-        <g stroke="#FFA61A" fill="#FFA61A" stroke-width="66"><use href="#lt"/><use href="#doppi" transform="translate(52 -112) rotate(-13)" stroke-width="42"/><use href="#flame" transform="translate(266 -100)" stroke-width="42"/></g>
-        <g stroke="#1A0E06" fill="#1A0E06" stroke-width="54"><use href="#lt"/><use href="#doppi" transform="translate(52 -112) rotate(-13)" stroke-width="30"/><use href="#flame" transform="translate(266 -100)" stroke-width="30"/></g>
-      </g>
-      <use href="#lt" fill="url(#lg)"/>
-      <path d="M20 36Q440 14 880 34 440 24 20 36z" fill="#FFE4AB"/>
-      <g transform="translate(52 -112) rotate(-13)">
-        <use href="#doppi" fill="#FFA61A"/>
-        <path d="M-44 0Q0 13 44 0L41-12Q0 1-41-12z" fill="#1A0E06"/>
-        <path d="M-41-12Q0 1 41-12M-44 0Q0 13 44 0" fill="none" stroke="#FFE4AB" stroke-width="2.500"/>
-        <g fill="none" stroke="#1A0E06" stroke-width="3" stroke-linecap="round"><path d="M-22-19c-7-9 2-19 10-13 4 4 0 10-4 8M22-19c7-9-2-19-10-13-4 4 0 10 4 8M0-15V-41"/></g>
-      </g>
-      <use href="#flame" transform="translate(266 -100)" fill="#E3170A"/>
-      <path transform="translate(266 -100)" d="M2-25C4-17 10-14 10-5A9.500 9.500 0 0 1-9-5C-9-13-1-16 2-25z" fill="#FFA61A"/>
+  <div class="brand">
+    <!-- Logotip: yuqoridan osilgan yashil yorliq, "O" (osh likopchasi) va barg -->
+    <svg class="logo" viewBox="0 0 132 144" aria-hidden="true">
+      <path fill="#34432A" d="M0 0h132v144H0z"/>
+      <path id="arc" fill="none" d="M28.500 104A47 47 0 0 1 62 33.500"/>
+      <text fill="#fff" font-family="Golos Text,Arial,sans-serif" font-weight="600" font-size="9.500" letter-spacing=".3"><textPath href="#arc">MILLIY TAOMLAR</textPath></text>
+      <path fill="#fff" fill-rule="evenodd" d="M72 50a32 32 0 1 0 0 64 32 32 0 0 0 0-64zm0 10c7 0 10 10 10 22s-3 22-10 22-10-10-10-22 3-22 10-22z"/>
+      <path fill="#6FB03A" d="M76 47c1-19 17-27 42-29-3 21-16 34-42 29z"/><path fill="#A5D66B" d="M76 47c1-19 17-27 42-29-13 6-28 15-42 29z"/>
     </svg>
-  </h1>
-  <p class="motto" data-i18n="motto"></p>
+    <div>
+      <h1>Milliy Taomlar</h1>
+      <p class="motto" data-i18n="motto"></p>
+    </div>
+  </div>
   <div class="status" id="status"><i></i><span></span></div>
   <div class="tools">
     <div class="langs" id="langs" role="group" data-i18n-aria="lang"></div>
@@ -403,9 +359,12 @@ html:lang(ko) .foot-motto{font-size:34px;line-height:1.15}
 const DEFAULT_LANG = "uz";                // asosiy til
 const OPEN_HOUR = 10, CLOSE_HOUR = 23;    // ish vaqti
 /* Foni olib tashlangan tayyor rasmlar: img/<Pexels raqami>.webp (kichigi: img/t/).
-   Ro'yxatda yo'q rasmlar (masalan, admin paneldan yuklanganlari) oq likopcha ichida, dumaloq chiqadi. */
+   Ro'yxatda yo'q rasmlar (masalan, admin paneldan yuklanganlari) likopcha ichida, dumaloq chiqadi. */
 const CUT = new Set(("10338451 10522937 11066843 14457216 14473557 14477873 14846862 1493080 1555814 15675497 17312401 " +
   "1731535 2233730 23286188 36170557 360939 6341410 7474082 7866189 7954630 939052").split(" "));
+/* Likopcha yonidagi masalliqlar (bezak) */
+const ACC = { 10522937:"ziravor", 7866189:"pomidor", 17312401:"qalampir", 14457216:"pomidor", 7474082:"qalampir", 36170557:"ziravor",
+  14477873:"qalampir", 10338451:"ziravor", 360939:"pomidor", 1731535:"qalampir", 1555814:"qalampir", 7954630:"pomidor", 11066843:"klyukva" };
 const PROMO = { after:"osh", img:"15675497" };  // reklama bloki (o'chirish uchun: const PROMO = null;)
 
 const LANGS = {
@@ -430,7 +389,7 @@ const T = {
     addrLabel:"Manzil", addr:"Ansan sh., Danwon-gu, Wongok-dong, 12",
     phoneLabel:"Telefon", hoursLabel:"Ish vaqti", hours:"Har kuni 10:00 – 23:00",
     call:"Qo’ng’iroq", map:"Xaritada",
-    note:"Narxlar Koreya vonida (₩) ko’rsatilgan",
+    note:"Narxlar so’mda ko’rsatilgan",
     copy:"© 2026 Milliy Taomlar · Rasmlar: Pexels"
   },
   ru:{
@@ -444,7 +403,7 @@ const T = {
     addrLabel:"Адрес", addr:"г. Ансан, Танвон-гу, Вонгок-дон, 12",
     phoneLabel:"Телефон", hoursLabel:"Часы работы", hours:"Ежедневно 10:00 – 23:00",
     call:"Позвонить", map:"На карте",
-    note:"Цены указаны в корейских вонах (₩)",
+    note:"Цены указаны в сумах",
     copy:"© 2026 Milliy Taomlar · Фото: Pexels"
   },
   ko:{
@@ -458,7 +417,7 @@ const T = {
     addrLabel:"주소", addr:"안산시 단원구 원곡동 12",
     phoneLabel:"전화", hoursLabel:"영업시간", hours:"매일 10:00 – 23:00",
     call:"전화하기", map:"지도 보기",
-    note:"모든 가격은 원화(₩) 기준입니다",
+    note:"모든 가격은 우즈베키스탄 숨 기준입니다",
     copy:"© 2026 Milliy Taomlar · 사진: Pexels"
   },
   en:{
@@ -472,7 +431,7 @@ const T = {
     addrLabel:"Address", addr:"12 Wongok-dong, Danwon-gu, Ansan",
     phoneLabel:"Phone", hoursLabel:"Opening hours", hours:"Daily 10:00 – 23:00",
     call:"Call us", map:"Open map",
-    note:"Prices are in Korean won (₩)",
+    note:"Prices are in Uzbek so’m",
     copy:"© 2026 Milliy Taomlar · Photos: Pexels"
   }
 };
@@ -513,13 +472,13 @@ function imgOk(img){ img.classList.add("ok"); }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm = s => String(s).toLowerCase().replace(/[’'ʻʼ‘`]/g, "").replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-  /* Narx: uz/ru → 13 000 ₩ · ko → 13,000원 · en → ₩13,000 */
+  /* Narx so'mda: 110 000 so'm · 110 000 сум · 110,000숨 · 110,000 so'm */
   function priceHTML(it){
     const sp = String(it.p).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     const cm = String(it.p).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    const v = lang === "ko" ? cm + "<small>원</small>"
-            : lang === "en" ? "<small>₩</small>" + cm
-            : sp + " <small>₩</small>";
+    const v = lang === "ko" ? cm + "<small>숨</small>"
+            : lang === "en" ? cm + " <small>so’m</small>"
+            : sp + " <small>" + (lang === "ru" ? "сум" : "so’m") + "</small>";
     return '<div class="price"><span>' + esc(tr(UNITS[it.u]) || "") + '</span><b>' + v + '</b></div>';
   }
 
@@ -548,10 +507,11 @@ function imgOk(img){ img.classList.add("ok"); }
     const name = tr(it.n), feat = !!it.feat, desc = tr(it.d);
     const longest = Math.max(4, ...name.replace(/-/g, "- ").split(/\s+/).map(w => w.length));   // nom ustunga sig'ishi uchun
     const tag = it.tag && !it.off && TAGS[it.tag] ? '<span class="tag">' + esc(tr(TAGS[it.tag])) + '</span>' : "";
-    // Ranglar plakatdagidek almashadi (qizil, sariq, yashil), likopcha esa goh o'ngda, goh chapda
-    return '<article class="card c' + (tone % 3) + (!cat.list && tone % 2 ? " flip" : "") + (feat ? " feat" : "") + (it.off ? " off" : "") + ' rv" data-q="' + esc(searchKey(it, cat)) + '">' +
+    const acc = !it.off && ACC[typeof it.img === "object" && it.img ? it.img.id : it.img];
+    // Likopcha goh chapda, goh o'ngda
+    return '<article class="card' + (tone % 2 ? " flip" : "") + (feat ? " feat" : "") + (it.off ? " off" : "") + ' rv" data-q="' + esc(searchKey(it, cat)) + '">' +
       (feat && it.ribbon ? '<span class="ribbon"><svg aria-hidden="true"><use href="#star"/></svg>' + esc(tr(it.ribbon)) + '</span>' : "") +
-      '<div class="in-card"><div class="dish">' + pic(it.img, 480, name, "dishpic", !!it.full) + tag +
+      '<div class="in-card"><div class="dish">' + (acc ? '<img class="acc" src="img/' + acc + '.webp" alt="" loading="lazy">' : "") + pic(it.img, 480, name, "dishpic", !!it.full) + tag +
         (it.off ? '<span class="stamp">' + esc(ui("soldOut")) + '</span>' : "") + '</div>' +
       '<div class="txt">' + origHTML(it) + '<h3 style="--w:' + longest + '">' + esc(name).replace(/-/g, "-<wbr>") + '</h3></div>' + priceHTML(it) +
       (desc ? '<p class="desc">' + esc(desc) + '</p>' : "") + '</div></article>';
@@ -577,12 +537,10 @@ function imgOk(img){ img.classList.add("ok"); }
     let html = "", chips = "", tone = 0;
     visibleMenu().forEach(cat => {
       chips += '<button class="chip" type="button" data-go="' + esc(cat.id) + '">' + pic(cat.thumb || cat.items[0].img, 44, "", "") + '<span>' + esc(tr(cat.chip) || tr(cat.title)) + '</span></button>';
-      // Ichimliklar (list) — kichik qutilar, qolganlari — keng qiya panellar
-      const body = '<div class="grid' + (cat.list ? " mini" : "") + '">' + cat.items.map(it => cardHTML(it, cat.list ? 1 : tone++, cat)).join("") + '</div>';
+      const body = '<div class="grid">' + cat.items.map(it => cardHTML(it, tone++, cat)).join("") + '</div>';
       const sub = tr(cat.sub);
       html += '<section class="sec wrap" id="' + esc(cat.id) + '" aria-labelledby="h-' + esc(cat.id) + '">' +
-        '<div class="sec-hd">' + (sub ? '<p class="sec-sub">' + esc(sub) + '</p>' : "") +
-        '<h2 id="h-' + esc(cat.id) + '">' + esc(tr(cat.title)) + '</h2></div>' + body + '</section>';
+        '<div class="sec-hd"><h2 id="h-' + esc(cat.id) + '">' + esc(tr(cat.title)) + '</h2>' + (sub ? '<p class="sec-sub">' + esc(sub) + '</p>' : "") + '</div>' + body + '</section>';
       if (PROMO && PROMO.after === cat.id) {
         html += '<div class="wrap promo-wrap"><aside class="promo"><b>' + esc(ui("promoTitle")) + '</b><span>' + esc(ui("promoText")) + '</span>' + pic(PROMO.img, 240, "", "") + '</aside></div>';
       }

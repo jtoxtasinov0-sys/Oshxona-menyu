@@ -2,7 +2,8 @@
   "version": 1,
   "updatedAt": "2026-11-15T00:00:00.000Z",
   "settings": {
-    "soldOut": "show"
+    "soldOut": "show",
+    "currency": "UZS"
   },
   "categories": [
     {
@@ -44,7 +45,7 @@
             "ko": "양고기, 데브지라 쌀, 노란 당근, 병아리콩, 건포도",
             "en": "Lamb, devzira rice, yellow carrots, chickpeas and raisins"
           },
-          "p": 13000,
+          "p": 110000,
           "u": "portion",
           "img": "10522937",
           "full": true,
@@ -95,7 +96,7 @@
             "ko": "부드러운 어린 양고기와 꼬리 지방, 양파 곁들임",
             "en": "Tender young lamb with fat-tail, served with onions"
           },
-          "p": 7000,
+          "p": 60000,
           "u": "skewer",
           "img": "7866189",
           "tag": "hit",
@@ -121,7 +122,7 @@
             "ko": "향신료와 양파에 재운 소고기",
             "en": "Marinated beef with spices and onions"
           },
-          "p": 6500,
+          "p": 55000,
           "u": "skewer",
           "img": "17312401"
         },
@@ -139,7 +140,7 @@
             "ko": "양 간과 꼬리 지방, 숯불구이",
             "en": "Lamb liver with fat-tail, grilled over charcoal"
           },
-          "p": 5000,
+          "p": 45000,
           "u": "skewer",
           "img": "2233730"
         },
@@ -157,7 +158,7 @@
             "ko": "손으로 다진 고기, 커민과 양파",
             "en": "Hand-minced meat with cumin and onions"
           },
-          "p": 5500,
+          "p": 45000,
           "u": "skewer",
           "img": "14457216"
         },
@@ -175,7 +176,7 @@
             "ko": "특제 소스에 재운 닭가슴살",
             "en": "Chicken fillet in our signature marinade"
           },
-          "p": 4500,
+          "p": 40000,
           "u": "skewer",
           "img": "7474082",
           "tag": "new"
@@ -218,7 +219,7 @@
             "ko": "탄디르 화덕에서 구운 양고기 삼사",
             "en": "Baked in the tandoor with lamb and fat-tail"
           },
-          "p": 4000,
+          "p": 35000,
           "u": "piece",
           "img": "36170557",
           "feat": true,
@@ -243,7 +244,7 @@
             "ko": "바삭한 겹반죽에 소고기와 양파",
             "en": "Flaky pastry with beef and onions"
           },
-          "p": 3500,
+          "p": 30000,
           "u": "piece",
           "img": "23286188"
         },
@@ -261,7 +262,7 @@
             "ko": "달콤한 호박, 양파, 후추",
             "en": "Sweet pumpkin, onions and black pepper"
           },
-          "p": 3000,
+          "p": 25000,
           "u": "piece",
           "img": {
             "id": "14477873",
@@ -308,7 +309,7 @@
             "ko": "양고기, 감자, 당근, 병아리콩을 넣은 맑은 수프",
             "en": "Clear lamb soup with potatoes, carrots and chickpeas"
           },
-          "p": 12000,
+          "p": 100000,
           "u": "bowl",
           "img": "10338451"
         },
@@ -326,7 +327,7 @@
             "ko": "쌀, 고기, 채소를 넣은 걸쭉한 수프와 요거트",
             "en": "Thick rice soup with meat and vegetables, with yogurt"
           },
-          "p": 11000,
+          "p": 95000,
           "u": "bowl",
           "img": "360939"
         },
@@ -344,7 +345,7 @@
             "ko": "손으로 뽑은 면에 고기와 채소 소스",
             "en": "Hand-pulled noodles with meat and vegetable sauce"
           },
-          "p": 12000,
+          "p": 100000,
           "u": "bowl",
           "img": "1731535",
           "tag": "hit"
@@ -363,7 +364,7 @@
             "ko": "고기를 넣은 작은 만두, 요거트와 허브",
             "en": "Small meat dumplings with yogurt and herbs"
           },
-          "p": 11000,
+          "p": 95000,
           "u": "bowl",
           "img": "939052"
         }
@@ -405,7 +406,7 @@
             "ko": "토마토, 오이, 양파, 매운 고추 — 플롭과 최고의 궁합",
             "en": "Tomatoes, cucumber, onion and hot pepper — perfect with plov"
           },
-          "p": 6000,
+          "p": 50000,
           "u": "portion",
           "img": "1555814",
           "tag": "hot",
@@ -431,7 +432,7 @@
             "ko": "얇게 썬 토마토와 양파, 바질",
             "en": "Thinly sliced tomatoes and onions with basil"
           },
-          "p": 6000,
+          "p": 50000,
           "u": "portion",
           "img": "7954630"
         },
@@ -449,7 +450,7 @@
             "ko": "감자, 달걀, 고기, 피클, 마요네즈",
             "en": "Potatoes, eggs, meat, pickles and mayonnaise"
           },
-          "p": 8000,
+          "p": 70000,
           "u": "portion",
           "img": "14846862"
         }
@@ -492,7 +493,7 @@
             "ko": "주전자에 우린 향긋한 녹차",
             "en": "Fragrant green tea brewed in a teapot"
           },
-          "p": 3000,
+          "p": 25000,
           "u": "pot",
           "img": "15675497"
         },
@@ -510,7 +511,7 @@
             "ko": "진하게 우린 홍차",
             "en": "Strong black tea in a teapot"
           },
-          "p": 3000,
+          "p": 25000,
           "u": "pot",
           "img": "1493080"
         },
@@ -528,7 +529,7 @@
             "ko": "레몬 조각과 꿀",
             "en": "With lemon slices and honey"
           },
-          "p": 5000,
+          "p": 45000,
           "u": "pot",
           "img": "14473557"
         },
@@ -546,7 +547,7 @@
             "ko": "말린 과일로 만든 수제 과일 음료",
             "en": "Homemade dried-fruit drink"
           },
-          "p": 6000,
+          "p": 50000,
           "u": "liter",
           "img": "11066843"
         },
@@ -564,7 +565,7 @@
             "ko": "민트를 넣은 시원한 요거트 음료",
             "en": "Chilled yogurt drink with mint"
           },
-          "p": 3000,
+          "p": 25000,
           "u": "half",
           "img": "6341410"
         }
