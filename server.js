@@ -97,7 +97,7 @@ function cleanMenu(m) {
     return o;
   });
   const soldOut = m.settings && m.settings.soldOut === "hide" ? "hide" : "show";
-  return { settings: { soldOut }, categories };
+  return { settings: { soldOut, currency: "UZS" }, categories };
 }
 
 /* ---------- Saqlash ---------- */
@@ -127,6 +127,20 @@ function isPersistent() {
   } catch (e) { return null; }
 }
 
+/* Bir martalik: avval vonda saqlangan narxlarni so'mga o'tkazish (1 won ~ 8,5 so'm, 5 000 ga yaxlitlab).
+   Eski menyu nusxasi menu.json.von faylida qoladi. */
+async function toSom() {
+  if (menu.settings && menu.settings.currency === "UZS") return;
+  await fsp.copyFile(MENU_FILE, MENU_FILE + ".von");
+  for (const c of menu.categories) for (const it of c.items || [])
+    it.p = it.p > 0 ? Math.max(1000, Math.round(it.p * 8.5 / 5000) * 5000) : 0;
+  menu.settings = Object.assign({}, menu.settings, { currency: "UZS" });
+  menu.version = (menu.version || 0) + 1;
+  menu.updatedAt = new Date().toISOString();
+  await saveMenu();
+  console.log("Narxlar so'mga o'tkazildi");
+}
+
 async function init() {
   await fsp.mkdir(UPLOAD_DIR, { recursive: true });
   try {
@@ -141,6 +155,7 @@ async function init() {
     menu = Object.assign({ version: 1, updatedAt: new Date().toISOString() }, cleanMenu(seed));
     await saveMenu();
   }
+  await toSom();
   indexTpl = await fsp.readFile(path.join(ROOT, "index.html"), "utf8");
   adminHtml = await fsp.readFile(path.join(ROOT, "admin.html"), "utf8");
 }

@@ -3,9 +3,9 @@
 NFC stiker va QR kod orqali telefonda ochiladigan restoran menyusi + **admin panel**.
 
 - 4 til: **o’zbekcha** (asosiy), русский, 한국어, English. Tanlangan til eslab qolinadi
-- Dizayn: plakat uslubi — jigarrang fon, qizil/sariq/yashil qiya panellar, likopchada chiqib turgan taomlar, dumaloq narx belgilari
+- Dizayn: och qog’oz fon, palma barglari, yashil va sariq doiralar, ingichka ramkadan chiqib turgan likopchalar
 - Telefon, planshet va kompyuter ekraniga moslashadi
-- Narxlar Koreya vonida (₩)
+- Narxlar O’zbekiston so’mida
 - Rasmlar: [Pexels](https://www.pexels.com/license/) (bepul litsenziya) yoki admin paneldan yuklangan o’z rasmlaringiz
 - **Admin panel** (`/admin`): tugagan taomni bir bosishda “Tugadi” qilish va qaytarish, yangi taom qo’shish
   (telefondan rasm bilan), narx/nomni o’zgartirish, tartibini almashtirish, o’chirish
@@ -17,7 +17,7 @@ NFC stiker va QR kod orqali telefonda ochiladigan restoran menyusi + **admin pan
 |---|---|
 | `index.html` | Mijozlar ko’radigan menyu sahifasi |
 | `admin.html` | Admin panel |
-| `img/` | Foni olib tashlangan taom rasmlari (`<Pexels raqami>.webp`). Bu yerda yo’q yoki admin paneldan yuklangan rasm avtomatik oq likopcha ichida, dumaloq chiqadi |
+| `img/` | Foni olib tashlangan taom rasmlari (`<Pexels raqami>.webp`). Bu yerda yo’q yoki admin paneldan yuklangan rasm avtomatik likopcha ichida, dumaloq chiqadi |
 | `server.js` | Kichik Node.js server (tashqi kutubxonasiz) — sahifalar, API, rasm yuklash |
 | `menu.json` | **Boshlang’ich** menyu — server birinchi marta ishga tushganda shundan nusxa oladi |
 | `Dockerfile` | Dokploy shu fayl bilan yig’adi |

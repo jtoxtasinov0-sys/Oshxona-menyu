@@ -340,8 +340,8 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
         <textarea class="inp" id="fDesc" maxlength="300" rows="2" placeholder="Masalan: Qo’y go’shti, kartoshka va piyoz bilan"></textarea>
       </label>
       <div class="row2">
-        <label class="f">Narx (₩) *
-          <input class="inp" id="fPrice" inputmode="numeric" placeholder="13000" required>
+        <label class="f">Narx (so’m) *
+          <input class="inp" id="fPrice" inputmode="numeric" placeholder="110000" required>
         </label>
         <label class="f">O’lchov
           <select class="inp" id="fUnit"></select>
@@ -489,7 +489,7 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
     return '<div class="item' + (it.off ? " off" : "") + '" data-id="' + esc(it.id) + '">' +
       '<button class="open" type="button" data-edit="' + esc(it.id) + '">' +
         '<span class="th">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<svg aria-hidden="true"><use href="#cloche"/></svg>') + '</span>' +
-        '<span class="nm"><b>' + esc(it.n.uz) + '</b><span>' + fmt(it.p) + ' ₩ · ' + esc(UNITS[it.u] || "") +
+        '<span class="nm"><b>' + esc(it.n.uz) + '</b><span>' + fmt(it.p) + ' so’m · ' + esc(UNITS[it.u] || "") +
           (it.tag ? ' <i>' + esc(TAGS[it.tag]) + '</i>' : "") + ' <svg aria-hidden="true"><use href="#pen"/></svg></span></span>' +
       '</button>' +
       '<label class="sw"><input type="checkbox" data-toggle="' + esc(it.id) + '"' + (it.off ? "" : " checked") + ' aria-label="' + esc(it.n.uz) + ' — bormi?"><span class="tr"></span>' +
