@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#34432A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Milliy Taomlar — Menyu">
-<meta property="og:description" content="Osh, shashlik, somsa, lag’mon va boshqa milliy taomlar. O’zbekcha · Русский · 한국어 · English">
+<meta property="og:description" content="Osh, shashlik, somsa, lag’mon va boshqa milliy taomlar. O’zbekcha · Русский · English">
 <meta property="og:image" content="https://images.pexels.com/photos/10522937/pexels-photo-10522937.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2334432A'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M23 14a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm0 5c3 0 4 4 4 9s-1 9-4 9-4-4-4-9 1-9 4-9z'/%3E%3Cpath d='M26 14C27 6 34 4 43 4c-1 8-7 13-17 10z' fill='%2377B843'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@500;600;700&family=Gowun+Batang&family=Noto+Sans+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@500;600;700&display=swap">
 <style>
 /* Uslub: och qog'oz fon, palma barglari, yashil/sariq doiralar, ingichka ramkadan chiqib turgan likopchalar */
 :root{
@@ -27,8 +27,8 @@
   --leaf:#9CC99A;
   --orange:#FBC665;
   --beige:#F8DFB4;
-  --title:"Forum","Gowun Batang",Georgia,serif;
-  --sans:"Golos Text","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  --title:"Forum",Georgia,serif;
+  --sans:"Golos Text",system-ui,-apple-system,Arial,sans-serif;
   --nav-h:66px;
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
@@ -36,7 +36,6 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{font-synthesis:none;-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper);scrollbar-color:var(--green) var(--paper)}
-html:lang(ko) body{word-break:keep-all}
 ::selection{background:var(--green);color:#fff}
 :focus-visible{outline:3px solid #C97A12;outline-offset:3px}
 body{position:relative;margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;background:var(--paper) url(img/qogoz.webp) 0 0/320px}
@@ -72,7 +71,7 @@ a{color:inherit}
 .status i{flex:none;width:10px;height:10px;border-radius:50%;background:#4E9A3F}
 .status b{color:var(--green);font-weight:700}
 .status.closed i{background:#C8452B}
-.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin-bottom:10px;background:#fff;border:1.5px solid var(--green);border-radius:15px}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:10px;background:#fff;border:1.5px solid var(--green);border-radius:15px}
 .langs button{height:44px;border:0;border-radius:10px;background:none;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;padding:0 4px;transition:background .2s,color .2s}
 .langs button[aria-pressed="true"]{background:var(--green);color:#fff}
 .search{position:relative;display:block}
@@ -103,7 +102,6 @@ a{color:inherit}
 .sec{padding-top:44px;padding-bottom:22px;scroll-margin-top:calc(var(--nav-h) - 18px)}
 .sec-hd{text-align:center}
 .sec-hd h2{display:inline-block;margin:0;padding:0 22px 6px;border-bottom:1.5px solid var(--green);font:400 clamp(44px,13vw,56px)/1.02 var(--title);text-transform:uppercase;color:var(--green);text-wrap:balance;overflow-wrap:anywhere}
-html:lang(ko) .sec-hd h2{font-size:42px;line-height:1.15}
 .sec-sub{margin:10px auto 0;max-width:34ch;font-size:16px;line-height:1.4;color:var(--text)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:46px;margin-top:46px}
 
@@ -155,10 +153,49 @@ html:lang(ko) .sec-hd h2{font-size:42px;line-height:1.15}
 .off h3{background:#6B7066}
 .off .price b{background:#DEDED9;color:#50554B}
 
+/* ---------- Buyurtma ---------- */
+.add{margin-top:9px;display:flex;justify-content:center}
+.add button{height:44px;border:0;border-radius:13px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+.add .plus1{padding:0 15px;font-size:16px;background:#fff;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border:0;border-radius:13px;background:var(--green);color:#fff;font-size:24px;line-height:1;font-weight:600;cursor:pointer}
+.step output{min-width:34px;text-align:center;font-weight:700;font-size:19px;color:var(--ink)}
+.cartbar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;width:min(560px,calc(100% - 24px));height:62px;padding:0 20px;border:2px solid #fff;border-radius:18px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 14px 28px -8px rgba(30,40,20,.65)}
+.cartbar b{padding:5px 11px;border-radius:11px;background:var(--beige);color:#14180F;white-space:nowrap}
+.has-cart .totop{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px)}
+.has-cart .foot{padding-bottom:104px}
+.sheet{width:min(560px,100%);max-width:none;max-height:92vh;max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:rgba(28,36,20,.6)}
+.sheet form,.done{padding:20px 18px max(20px,env(safe-area-inset-bottom))}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between}
+.sheet h2{margin:0;font:400 36px/1.1 var(--title);color:var(--green)}
+.sheet .x{width:46px;height:46px;border:0;border-radius:13px;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--green)}
+.sheet .x svg{width:18px;height:18px}
+.lines{list-style:none;margin:12px 0 0;padding:0}
+.lines li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #CFD6C8}
+.lines b{display:block;font-size:17px;line-height:1.25}
+.lines span{font-size:15px;color:var(--text)}
+.sum{display:flex;justify-content:space-between;margin:14px 0 18px;font-size:21px;font-weight:700}
+.sheet fieldset{margin:0 0 14px;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet legend,.fld span{padding:0;margin-bottom:6px;font-size:15.5px;font-weight:600;color:var(--text)}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:grid;place-items:center;min-height:52px;padding:6px 8px;border:1.5px solid var(--green);border-radius:14px;background:#fff;font-weight:700;font-size:16px;line-height:1.2;text-align:center}
+.opt input:checked + span{background:var(--green);color:#fff}
+.opt input:focus-visible + span{outline:3px solid #C97A12;outline-offset:2px}
+.fld{display:grid;margin-bottom:14px}
+.fld input,.fld textarea{width:100%;min-height:52px;padding:12px 15px;border:1.5px solid var(--green);border-radius:14px;background:#fff;font:inherit;font-size:17px;color:inherit;outline:none;resize:none}
+.fld :is(input,textarea):focus{box-shadow:0 0 0 3px var(--sage)}
+.fld ::placeholder{color:#66705F;opacity:1}
+.oerr{margin:0 0 14px;padding:12px 14px;border-radius:13px;background:#FBE3DB;color:#7E2412;font-weight:600}
+.send{width:100%;height:60px;border:0;border-radius:16px;background:var(--green);color:#fff;font-weight:700;font-size:19px;cursor:pointer}
+.send:disabled{opacity:.55;cursor:default}
+.done{text-align:center;padding-top:44px}
+.done p{margin:12px 0 26px;font-size:20px;font-weight:600}
+
 /* maxsus taklif */
 .promo{position:relative;margin-top:40px;border-radius:22px;padding:26px 158px 26px 20px;min-height:146px;background:var(--green);color:#E4EBDD}
 .promo b{display:block;font:400 28px/1.08 var(--title);color:#fff;text-wrap:balance}
-html:lang(ko) .promo b{font-size:22px;line-height:1.25}
 .promo span{display:block;margin-top:9px;font-size:16px;line-height:1.35}
 .promo .pic{position:absolute;right:8px;bottom:10px;width:150px;height:158px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4)) brightness(1.15)}
 
@@ -168,7 +205,6 @@ html:lang(ko) .promo b{font-size:22px;line-height:1.25}
 /* ---------- Pastki qism ---------- */
 .foot{position:relative;margin-top:60px;padding:44px 0 max(30px,env(safe-area-inset-bottom));background:var(--green);color:#fff}
 .foot-motto{margin:0;text-align:center;font:400 clamp(34px,10vw,52px)/1.05 var(--title);text-wrap:balance}
-html:lang(ko) .foot-motto{font-size:28px;line-height:1.25}
 .note{margin:12px 0 0;text-align:center;font-size:16px;color:var(--beige)}
 .info{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:20px}
 .info li{display:flex;gap:14px;align-items:center}
@@ -215,7 +251,6 @@ html:lang(ko) .foot-motto{font-size:28px;line-height:1.25}
   .deco::after{width:220px;top:-56px;right:-84px}
   .sec{padding-top:64px;padding-bottom:36px}
   .sec-hd h2{font-size:74px;padding:0 44px 8px}
-  html:lang(ko) .sec-hd h2{font-size:58px}
   .sec-sub{font-size:18px;max-width:none}
   .grid{gap:78px;margin-top:78px}
   .card::before{inset:0 20px}
@@ -241,7 +276,6 @@ html:lang(ko) .foot-motto{font-size:28px;line-height:1.25}
   .tag{font-size:16.5px}
   .promo{margin-top:56px;padding:40px 320px 40px 48px;min-height:180px}
   .promo b{font-size:42px}
-  html:lang(ko) .promo b{font-size:32px}
   .promo span{font-size:19px}
   .promo .pic{right:40px;width:250px;height:220px}
   .info{grid-template-columns:repeat(3,1fr)}
@@ -345,6 +379,27 @@ html:lang(ko) .foot-motto{font-size:28px;line-height:1.25}
 
 <button class="totop" id="toTop" type="button" data-i18n-aria="top"><svg aria-hidden="true"><use href="#up"/></svg></button>
 
+<button class="cartbar" id="cartBar" type="button" hidden><span></span><b></b></button>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <form id="orderForm" novalidate>
+    <div class="sheet-hd"><h2 id="sheetTitle" data-i18n="cart"></h2><button class="x" type="button" data-close data-i18n-aria="close"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+    <ul class="lines" id="lines"></ul>
+    <div class="sum"><span data-i18n="total"></span><span id="sum"></span></div>
+    <fieldset>
+      <legend data-i18n="where"></legend>
+      <label class="opt"><input type="radio" name="type" value="table" checked><span data-i18n="table"></span></label>
+      <label class="opt"><input type="radio" name="type" value="pickup"><span data-i18n="pickup"></span></label>
+    </fieldset>
+    <label class="fld" data-for="table"><span data-i18n="tableNo"></span><input name="table" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <label class="fld" data-for="pickup" hidden><span data-i18n="name"></span><input name="name" maxlength="60" autocomplete="name"></label>
+    <label class="fld" data-for="pickup" hidden><span data-i18n="phone"></span><input name="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+    <label class="fld"><span data-i18n="comment"></span><textarea name="note" rows="2" maxlength="300" data-i18n-ph="commentPh"></textarea></label>
+    <p class="oerr" id="orderErr" role="alert" hidden></p>
+    <button class="send" id="orderSend" type="submit" data-i18n="send"></button>
+  </form>
+  <div class="done" id="orderDone" hidden><h2 data-i18n="doneTitle"></h2><p id="orderNo"></p><button class="send" type="button" data-close data-i18n="ok"></button></div>
+</dialog>
+
 <noscript><p style="text-align:center;padding:20px">Menyuni ko’rish uchun JavaScript yoqilgan bo’lishi kerak.</p></noscript>
 
 <!-- Menyu ma'lumotlari: server bu yerga joriy menyuni qo'yadi (admin paneldan o'zgartiriladi).
@@ -370,15 +425,20 @@ const PROMO = { after:"osh", img:"15675497" };  // reklama bloki (o'chirish uchu
 const LANGS = {
   uz:{ name:"O’zbek" },
   ru:{ name:"Русский" },
-  ko:{ name:"한국어" },
   en:{ name:"English" }
 };
 
 /* =====================================================================
-   SAYT MATNLARI (4 tilda)
+   SAYT MATNLARI (3 tilda)
    ===================================================================== */
 const T = {
   uz:{
+    add:"Qo’shish", more:"Ko’paytirish", less:"Kamaytirish", cart:"Buyurtma", pcs:"ta", close:"Yopish", total:"Jami",
+    where:"Qayerda?", table:"Shu yerda, stolda", pickup:"Olib ketaman", tableNo:"Stol raqami", name:"Ismingiz", phone:"Telefon raqamingiz",
+    comment:"Izoh (ixtiyoriy)", commentPh:"Masalan: achchiq bo’lmasin", send:"Buyurtma berish", sending:"Yuborilmoqda…",
+    errTable:"Stol raqamini yozing", errPhone:"Telefon raqamingizni to’liq yozing", errSend:"Buyurtma yuborilmadi. Internetni tekshirib, qayta bosing yoki ofitsiantni chaqiring",
+    errMany:"Juda ko’p urinish bo’ldi. Birozdan keyin qayta urining", errChanged:"Menyu yangilandi: ayrim taom tugagan yoki narxi o’zgargan. Tekshirib, qayta yuboring",
+    errClosed:"Hozir yopiqmiz. Buyurtmalar {h}:00 dan qabul qilinadi", doneTitle:"Buyurtmangiz qabul qilindi!", doneText:"Buyurtma raqami: {n}", ok:"Yaxshi",
     title:"Milliy Taomlar — Menyu", lang:"Tilni tanlash", cats:"Kategoriyalar", top:"Yuqoriga", clear:"Tozalash",
     open:"Ochiq · {h}:00 gacha", closed:"Yopiq · {h}:00 da ochiladi",
     search:"Taom qidirish… masalan, osh",
@@ -393,6 +453,12 @@ const T = {
     copy:"© 2026 Milliy Taomlar · Rasmlar: Pexels"
   },
   ru:{
+    add:"Добавить", more:"Увеличить", less:"Уменьшить", cart:"Заказ", pcs:"шт.", close:"Закрыть", total:"Итого",
+    where:"Где?", table:"Здесь, за столом", pickup:"Заберу с собой", tableNo:"Номер стола", name:"Ваше имя", phone:"Ваш телефон",
+    comment:"Комментарий (необязательно)", commentPh:"Например: не острое", send:"Отправить заказ", sending:"Отправляем…",
+    errTable:"Укажите номер стола", errPhone:"Укажите полный номер телефона", errSend:"Заказ не отправлен. Проверьте интернет и нажмите ещё раз или позовите официанта",
+    errMany:"Слишком много попыток. Попробуйте чуть позже", errChanged:"Меню обновилось: блюдо закончилось или изменилась цена. Проверьте и отправьте ещё раз",
+    errClosed:"Сейчас мы закрыты. Заказы принимаем с {h}:00", doneTitle:"Ваш заказ принят!", doneText:"Номер заказа: {n}", ok:"Хорошо",
     title:"Milliy Taomlar — Меню", lang:"Выбрать язык", cats:"Категории", top:"Наверх", clear:"Очистить",
     open:"Открыто · до {h}:00", closed:"Закрыто · откроется в {h}:00",
     search:"Поиск блюд… например, плов",
@@ -406,21 +472,13 @@ const T = {
     note:"Цены указаны в сумах",
     copy:"© 2026 Milliy Taomlar · Фото: Pexels"
   },
-  ko:{
-    title:"Milliy Taomlar — 메뉴", lang:"언어 선택", cats:"카테고리", top:"맨 위로", clear:"지우기",
-    open:"영업 중 · {h}:00까지", closed:"영업 종료 · {h}:00 오픈",
-    search:"메뉴 검색… 예: 플롭",
-    soldOut:"품절",
-    promoTitle:"플롭 주문 시 차 한 주전자 무료!", promoText:"매일 12:00 – 15:00",
-    emptyTitle:"검색 결과가 없습니다", emptyText:"다른 단어로 검색해 보세요",
-    motto:"손님을 가장 귀하게 모십니다",
-    addrLabel:"주소", addr:"안산시 단원구 원곡동 12",
-    phoneLabel:"전화", hoursLabel:"영업시간", hours:"매일 10:00 – 23:00",
-    call:"전화하기", map:"지도 보기",
-    note:"모든 가격은 우즈베키스탄 숨 기준입니다",
-    copy:"© 2026 Milliy Taomlar · 사진: Pexels"
-  },
   en:{
+    add:"Add", more:"Increase", less:"Decrease", cart:"Order", pcs:"pcs", close:"Close", total:"Total",
+    where:"Where?", table:"Here, at a table", pickup:"Takeaway", tableNo:"Table number", name:"Your name", phone:"Your phone number",
+    comment:"Comment (optional)", commentPh:"For example: not spicy", send:"Place order", sending:"Sending…",
+    errTable:"Enter your table number", errPhone:"Enter your full phone number", errSend:"The order was not sent. Check your connection and try again, or call a waiter",
+    errMany:"Too many attempts. Please try again a little later", errChanged:"The menu has changed: a dish sold out or its price changed. Check your order and send it again",
+    errClosed:"We are closed now. Orders open at {h}:00", doneTitle:"Your order is in!", doneText:"Order number: {n}", ok:"OK",
     title:"Milliy Taomlar — Menu", lang:"Choose language", cats:"Categories", top:"Back to top", clear:"Clear",
     open:"Open · until {h}:00", closed:"Closed · opens at {h}:00",
     search:"Search dishes… e.g. plov",
@@ -437,23 +495,23 @@ const T = {
 };
 
 const TAGS = {
-  hit:   { uz:"Xit",      ru:"Хит",      ko:"인기",   en:"Hit" },
-  new:   { uz:"Yangi",    ru:"Новинка",  ko:"신메뉴", en:"New" },
-  hot:   { uz:"Achchiq",  ru:"Острое",   ko:"매운맛", en:"Spicy" },
-  season:{ uz:"Mavsumiy", ru:"Сезонное", ko:"시즌",   en:"Seasonal" }
+  hit:   { uz:"Xit",      ru:"Хит",    en:"Hit" },
+  new:   { uz:"Yangi",    ru:"Новинка",  en:"New" },
+  hot:   { uz:"Achchiq",  ru:"Острое",  en:"Spicy" },
+  season:{ uz:"Mavsumiy", ru:"Сезонное",    en:"Seasonal" }
 };
 
 const UNITS = {
-  portion:{ uz:"1 porsiya",  ru:"1 порция",  ko:"1인분",    en:"1 serving" },
-  skewer: { uz:"1 six",      ru:"1 шампур",  ko:"꼬치 1개", en:"1 skewer" },
-  piece:  { uz:"1 dona",     ru:"1 шт.",     ko:"1개",      en:"1 piece" },
-  bowl:   { uz:"1 kosa",     ru:"1 пиала",   ko:"1그릇",    en:"1 bowl" },
-  pot:    { uz:"1 choynak",  ru:"1 чайник",  ko:"1주전자",  en:"1 teapot" },
-  liter:  { uz:"1 litr",     ru:"1 л",       ko:"1L",       en:"1 L" },
-  half:   { uz:"0,5 litr",   ru:"0,5 л",     ko:"0.5L",     en:"0.5 L" },
-  glass:  { uz:"1 stakan",   ru:"1 стакан",  ko:"1잔",      en:"1 glass" },
-  kg:     { uz:"1 kg",       ru:"1 кг",      ko:"1kg",      en:"1 kg" },
-  g100:   { uz:"100 gramm",  ru:"100 г",     ko:"100g",     en:"100 g" }
+  portion:{ uz:"1 porsiya",  ru:"1 порция",     en:"1 serving" },
+  skewer: { uz:"1 six",      ru:"1 шампур",  en:"1 skewer" },
+  piece:  { uz:"1 dona",     ru:"1 шт.",       en:"1 piece" },
+  bowl:   { uz:"1 kosa",     ru:"1 пиала",     en:"1 bowl" },
+  pot:    { uz:"1 choynak",  ru:"1 чайник",   en:"1 teapot" },
+  liter:  { uz:"1 litr",     ru:"1 л",        en:"1 L" },
+  half:   { uz:"0,5 litr",   ru:"0,5 л",      en:"0.5 L" },
+  glass:  { uz:"1 stakan",   ru:"1 стакан",       en:"1 glass" },
+  kg:     { uz:"1 kg",       ru:"1 кг",       en:"1 kg" },
+  g100:   { uz:"100 gramm",  ru:"100 г",      en:"100 g" }
 };
 
 function imgOk(img){ img.classList.add("ok"); }
@@ -472,14 +530,12 @@ function imgOk(img){ img.classList.add("ok"); }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm = s => String(s).toLowerCase().replace(/[’'ʻʼ‘`]/g, "").replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-  /* Narx so'mda: 110 000 so'm · 110 000 сум · 110,000숨 · 110,000 so'm */
+  /* Narx so'mda: 110 000 so'm · 110 000 сум · 110,000 so'm */
+  const money = p => String(p).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : " ");
+  const cur = () => lang === "ru" ? "сум" : "so’m";
   function priceHTML(it){
-    const sp = String(it.p).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    const cm = String(it.p).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    const v = lang === "ko" ? cm + "<small>숨</small>"
-            : lang === "en" ? cm + " <small>so’m</small>"
-            : sp + " <small>" + (lang === "ru" ? "сум" : "so’m") + "</small>";
-    return '<div class="price"><span>' + esc(tr(UNITS[it.u]) || "") + '</span><b>' + v + '</b></div>';
+    return '<div class="price"><span>' + esc(tr(UNITS[it.u]) || "") + '</span><b>' + money(it.p) + ' <small>' + cur() + '</small></b>' +
+      (DATA.orders && !it.off ? '<div class="add" data-id="' + esc(it.id) + '"></div>' : "") + '</div>';
   }
 
   /* Rasm havolasi: Pexels raqami yoki admin paneldan yuklangan rasm (/uploads/...) */
@@ -563,7 +619,89 @@ function imgOk(img){ img.classList.add("ok"); }
       $$(".rv", main).forEach(el => el.classList.add("in"));
     }
     firstRender = false;
+    syncCart();
   }
+
+  /* --- Buyurtma (savat). Faqat serverda Telegram bot ulangan bo'lsa ko'rinadi (DATA.orders) --- */
+  let cart = {}, oid = "", sending = false;
+  try { cart = JSON.parse(sessionStorage.getItem("mt_cart")) || {}; } catch (e) {}
+  const sheet = $("#sheet"), form = $("#orderForm"), errBox = $("#orderErr");
+  const allItems = () => (DATA.categories || []).reduce((a, c) => a.concat(c.items || []), []);
+  const cartLines = () => allItems().filter(it => cart[it.id] > 0 && !it.off).map(it => ({ it, q: cart[it.id] }));
+  const cartSum = ls => ls.reduce((s, l) => s + l.it.p * l.q, 0);
+  const isOpen = () => { const h = new Date().getHours(); return h >= OPEN_HOUR && h < CLOSE_HOUR; };
+  const stepHTML = (id, q, name) => '<div class="step"><button type="button" data-step="-1" data-id="' + esc(id) + '" aria-label="' + esc(ui("less") + ": " + name) + '">−</button><output>' + q +
+    '</output><button type="button" data-step="1" data-id="' + esc(id) + '" aria-label="' + esc(ui("more") + ": " + name) + '">+</button></div>';
+  function syncCart(){
+    const ls = DATA.orders ? cartLines() : [], names = {};
+    allItems().forEach(it => { names[it.id] = tr(it.n); });
+    $$(".add", main).forEach(el => {
+      const id = el.dataset.id, q = cart[id] || 0;
+      el.innerHTML = q ? stepHTML(id, q, names[id]) : '<button class="plus1" type="button" data-step="1" data-id="' + esc(id) + '" aria-label="' + esc(ui("add") + ": " + names[id]) + '">+ ' + esc(ui("add")) + '</button>';
+    });
+    const n = ls.reduce((s, l) => s + l.q, 0), sum = money(cartSum(ls)) + " " + cur();
+    const bar = $("#cartBar");
+    bar.hidden = !n;
+    document.body.classList.toggle("has-cart", n > 0);
+    $("span", bar).textContent = ui("cart") + " · " + n + " " + ui("pcs");
+    $("b", bar).textContent = sum;
+    $("#sum").textContent = sum;
+    $("#lines").innerHTML = ls.map(l => '<li><div><b>' + esc(tr(l.it.n)) + '</b><span>' + money(l.it.p * l.q) + ' ' + cur() + '</span></div>' + stepHTML(l.it.id, l.q, tr(l.it.n)) + '</li>').join("");
+    if (!n && sheet.open && !form.hidden) sheet.close();
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-step][data-id]");
+    if (!b || sending) return;
+    const id = b.dataset.id, d = b.dataset.step, box = b.closest(".add, li");
+    const q = Math.max(0, Math.min(50, (cart[id] || 0) + Number(d)));
+    if (q) cart[id] = q; else delete cart[id];
+    oid = "";
+    try { sessionStorage.setItem("mt_cart", JSON.stringify(cart)); } catch (e) {}
+    const root = box && box.matches("li") ? $("#lines") : main;
+    syncCart();
+    const next = $$("[data-step][data-id]", root).filter(x => x.dataset.id === id);   // klaviatura fokusi yo'qolmasin
+    const f = next.find(x => x.dataset.step === d) || next[0];
+    if (f) f.focus({ preventScroll: true });
+  });
+  const fail = (msg, el) => { errBox.textContent = msg; errBox.hidden = false; if (el) el.focus(); errBox.scrollIntoView({ block: "nearest" }); };
+  function syncType(){ $$("[data-for]", form).forEach(el => { el.hidden = el.dataset.for !== form.elements.type.value; }); errBox.hidden = true; }
+  form.addEventListener("change", e => { if (e.target.name === "type") syncType(); });
+  $("#cartBar").addEventListener("click", () => {
+    form.hidden = false; $("#orderDone").hidden = true; errBox.hidden = true;
+    sheet.showModal(); sheet.scrollTop = 0;
+    if (!isOpen()) fail(ui("errClosed").replace("{h}", OPEN_HOUR));
+  });
+  sheet.addEventListener("click", e => { if (e.target === sheet || e.target.closest("[data-close]")) sheet.close(); });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (sending) return;
+    const f = form.elements, type = f.type.value, ls = cartLines();
+    if (!ls.length) return;
+    if (!isOpen()) return fail(ui("errClosed").replace("{h}", OPEN_HOUR));
+    if (type === "table" && !f.table.value.trim()) return fail(ui("errTable"), f.table);
+    if (type === "pickup" && f.phone.value.replace(/\D/g, "").length < 9) return fail(ui("errPhone"), f.phone);
+    errBox.hidden = true; sending = true;
+    const btn = $("#orderSend"); btn.disabled = true; btn.textContent = ui("sending");
+    // oid: qayta bosilganda bitta buyurtma ikki marta tushmasligi uchun
+    if (!oid) oid = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    try {
+      const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        oid, type, table: f.table.value, name: f.name.value, phone: f.phone.value, note: f.note.value, lang,
+        sum: cartSum(ls), items: ls.map(l => ({ id: l.it.id, q: l.q })) }) });
+      const d = await r.json();
+      if (r.ok) {
+        cart = {}; oid = ""; f.note.value = "";
+        try { sessionStorage.removeItem("mt_cart"); } catch (e) {}
+        form.hidden = true; $("#orderDone").hidden = false;
+        $("#orderNo").textContent = ui("doneText").replace("{n}", d.no);
+        syncCart();
+      } else if (r.status === 409 && d.menu) {
+        oid = ""; DATA = d.menu; renderMenu();
+        if (sheet.open) fail(ui("errChanged"));
+      } else fail(ui(r.status === 429 ? "errMany" : "errSend"));
+    } catch (err) { fail(ui("errSend")); }
+    sending = false; btn.disabled = false; btn.textContent = ui("send");
+  });
 
   /* --- Statik matnlar --- */
   function applyUI(){
@@ -685,7 +823,7 @@ function imgOk(img){ img.classList.add("ok"); }
       if (document.hidden || busy) return;
       busy = true;
       fetch("/api/menu", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
-        if (d && Array.isArray(d.categories) && d.version !== DATA.version) {
+        if (d && Array.isArray(d.categories) && !sending && (d.version !== DATA.version || d.orders !== DATA.orders)) {
           DATA = d;
           renderMenu(); setNavH();
           if (q.value) filter();

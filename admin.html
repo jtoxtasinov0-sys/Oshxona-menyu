@@ -307,6 +307,11 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
     <label class="radio"><input type="radio" name="soldOut" value="show"><div><b>Kulrang, “Tugadi” belgisi bilan</b><span>Taom bo’lim oxirida, rasmi oq-qora ko’rinadi</span></div></label>
     <label class="radio"><input type="radio" name="soldOut" value="hide"><div><b>Butunlay yashirilsin</b><span>Mijozlar umuman ko’rmaydi</span></div></label>
   </section>
+
+  <section class="panel" id="tgPanel">
+    <h2>Telegram bot: buyurtmalar</h2>
+    <div id="tgBody"><p>Tekshirilmoqda…</p></div>
+  </section>
     </div>
   </div>
 </main>
@@ -396,7 +401,7 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
   const TOKEN_KEY = "mt_admin_token";
   const UNITS = { portion:"1 porsiya", skewer:"1 six", piece:"1 dona", bowl:"1 kosa", pot:"1 choynak", liter:"1 litr", half:"0,5 litr", glass:"1 stakan", kg:"1 kg", g100:"100 gramm" };
   const TAGS = { hit:"Xit", new:"Yangi", hot:"Achchiq", season:"Mavsumiy" };
-  const OTHER = { ru:"Русский", ko:"한국어", en:"English" };
+  const OTHER = { ru:"Русский", en:"English" };
 
   let TOKEN = null, MENU = null, filterCat = "", query = "";
   try { TOKEN = localStorage.getItem(TOKEN_KEY); } catch (e) {}
@@ -517,6 +522,36 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
   document.querySelectorAll('input[name="soldOut"]').forEach(r => r.addEventListener("change", () => {
     commit(m => { m.settings = Object.assign({}, m.settings, { soldOut: r.value }); }, "Sozlama saqlandi ✓");
   }));
+
+  /* ---------- Telegram bot ---------- */
+  const tgBody = $("#tgBody");
+  async function loadTg(){
+    try {
+      const s = await api("GET", "/api/telegram");
+      const bot = s.bot ? '<b>@' + esc(s.bot) + '</b>' : "bot";
+      tgBody.innerHTML = !s.token
+        ? '<div class="msg info">Bot tokeni kiritilmagan. Dokploy → <b>Environment</b> bo’limiga <b>TELEGRAM_BOT_TOKEN=…</b> qatorini qo’shib, saqlang va <b>Deploy</b> qiling.</div>'
+        : (s.error ? '<div class="msg err" style="margin-bottom:12px">' + esc(s.error) + '</div>' : "") + (s.chat
+          ? '<p>✅ Ulangan: ' + bot + ' → <b>' + esc(s.chat.title) + '</b>. Mijozlar saytdan buyurtma bera oladi.</p><button class="btn btn-danger" type="button" data-tg="unlink">Uzish (buyurtmani to’xtatish)</button>'
+          : '<p>Telegram’da ' + bot + ' ga <b>/start</b> deb yozing yoki botni xodimlar guruhiga qo’shing. Keyin tugmani bosing.</p><button class="btn btn-pri" type="button" data-tg="find">Chatni topish</button><div id="tgChats" style="display:grid;gap:8px;margin-top:12px"></div>');
+    } catch (e) { tgBody.innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; }
+  }
+  tgBody.addEventListener("click", async e => {
+    const b = e.target.closest("[data-tg]");
+    if (!b) return;
+    const act = b.dataset.tg;
+    if (act === "unlink" && !confirm("Bot uzilsinmi? Mijozlar saytdan buyurtma bera olmay qoladi.")) return;
+    b.disabled = true;
+    try {
+      const r = await api("POST", "/api/telegram/" + act, act === "link" ? { id: Number(b.dataset.id) } : {});
+      if (act === "find") {
+        $("#tgChats").innerHTML = r.chats.length
+          ? '<p style="margin:0">Buyurtmalar qayerga kelsin? O’zingizniki yoki xodimlar guruhini tanlang:</p>' + r.chats.map(c => '<button class="btn" type="button" data-tg="link" data-id="' + c.id + '">' + (c.group ? "👥 " : "👤 ") + esc(c.title) + '</button>').join("")
+          : '<div class="msg info">Chat topilmadi. Botga /start deb yozib, yana bosing.</div>';
+      } else { toast(act === "link" ? "Bot ulandi ✓ Telegram’ni tekshiring" : "Bot uzildi"); await loadTg(); }
+    } catch (err) { toast(err.message, true); }
+    b.disabled = false;
+  });
 
   /* ---------- Tahrirlash oynasi ---------- */
   const ed = $("#ed");
@@ -705,7 +740,7 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
     $("#loginView").hidden = true;
     $("#appView").hidden = false; $("#addBtn").hidden = false; $("#logout").hidden = false;
     $("#warnPersist").hidden = persistent !== false;
-    render();
+    render(); loadTg();
   }
   $("#loginForm").addEventListener("submit", async e => {
     e.preventDefault();
