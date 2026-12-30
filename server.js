@@ -26,7 +26,7 @@ const TOKEN_TTL = 30 * 24 * 3600 * 1000;      // 30 kun
 const MAX_BODY = 12 * 1024 * 1024;            // so'rov hajmi (rasm bilan)
 const MAX_IMAGE = 6 * 1024 * 1024;            // bitta rasm
 
-const LANGS = ["uz", "ru", "ko", "en"];
+const LANGS = ["uz", "ru", "en"];
 const UNITS = ["portion", "skewer", "piece", "bowl", "pot", "liter", "half", "glass", "kg", "g100"];
 const TAGS = ["hit", "new", "hot", "season"];
 
@@ -156,6 +156,8 @@ async function init() {
     await saveMenu();
   }
   await toSom();
+  try { tg = Object.assign({ seq: 0 }, JSON.parse(await fsp.readFile(TG_FILE, "utf8"))); }
+  catch (e) { if (e.code !== "ENOENT") console.error("telegram.json o'qilmadi:", e.message); }
   indexTpl = await fsp.readFile(path.join(ROOT, "index.html"), "utf8");
   adminHtml = await fsp.readFile(path.join(ROOT, "admin.html"), "utf8");
 }
@@ -205,12 +207,12 @@ function send(req, res, status, body, type, extra) {
   res.end(req.method === "HEAD" ? undefined : buf);
 }
 const json = (req, res, status, obj) => send(req, res, status, JSON.stringify(obj), "application/json; charset=utf-8");
-function readBody(req) {
+function readBody(req, max = MAX_BODY) {
   return new Promise((resolve, reject) => {
     const chunks = []; let size = 0;
     req.on("data", c => {
       size += c.length;
-      if (size > MAX_BODY) { reject(Object.assign(new Error("too big"), { status: 413 })); req.destroy(); return; }
+      if (size > max) { reject(Object.assign(new Error("too big"), { status: 413 })); req.destroy(); return; }
       chunks.push(c);
     });
     req.on("end", () => {
@@ -221,13 +223,107 @@ function readBody(req) {
   });
 }
 
+/* ---------- Telegram: buyurtmalar ----------
+   Token faqat muhit o'zgaruvchisida (TELEGRAM_BOT_TOKEN), chat esa admin panelda tanlanadi (data/telegram.json) */
+const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
+const TG_API = process.env.TELEGRAM_API || "https://api.telegram.org";
+const TG_FILE = path.join(DATA_DIR, "telegram.json");
+let tg = { seq: 0 };             // { chat: { id, title }, seq }
+let tgFound = new Map();         // admin panelda topilgan chatlar
+const ordersOn = () => !!(TG_TOKEN && tg.chat);
+const publicMenu = () => Object.assign({}, menu, { orders: ordersOn() });
+let tgSaving = Promise.resolve();
+function saveTg() { const d = JSON.stringify(tg); return (tgSaving = tgSaving.catch(() => {}).then(() => writeAtomic(TG_FILE, d))); }
+async function tgCall(method, body) {
+  let r, d;
+  try {
+    r = await fetch(TG_API + "/bot" + TG_TOKEN + "/" + method, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {}), signal: AbortSignal.timeout(10000) });
+    d = await r.json();
+  } catch (e) { throw new Error("Telegram bilan aloqa yo'q"); }     // xatoda token ko'rinib qolmasin
+  if (!d.ok) throw Object.assign(new Error(d.description || "Telegram xatosi"), { tg: d });
+  return d.result;
+}
+async function tgSend(text) {
+  try { return await tgCall("sendMessage", { chat_id: tg.chat.id, text }); }
+  catch (e) {
+    const to = e.tg && e.tg.parameters && e.tg.parameters.migrate_to_chat_id;   // guruh superguruhga aylangan
+    if (!to) throw e;
+    tg.chat.id = to; await saveTg();
+    return tgCall("sendMessage", { chat_id: to, text });
+  }
+}
+async function tgFindChats() {
+  const found = new Map();
+  for (const u of await tgCall("getUpdates", { allowed_updates: ["message", "my_chat_member"], limit: 100 })) {
+    const c = (u.message || u.my_chat_member || {}).chat;
+    if (!c) continue;
+    if (u.my_chat_member && ["left", "kicked"].includes(u.my_chat_member.new_chat_member.status)) { found.delete(c.id); continue; }
+    found.set(c.id, { id: c.id, group: c.type !== "private", title: str(c.title || [c.first_name, c.last_name].filter(Boolean).join(" ") + (c.username ? " (@" + c.username + ")" : ""), 100) });
+  }
+  tgFound = found;
+  return [...found.values()];
+}
+
+const orderHits = new Map();     // ip -> [vaqtlar]
+let allHits = [];
+function orderLimited(ip) {
+  const now = Date.now(), fresh = a => a.filter(x => now - x < 10 * 60 * 1000);
+  allHits = fresh(allHits);
+  const mine = fresh(orderHits.get(ip) || []);
+  if (mine.length >= 20 || allHits.length >= 150) return true;
+  mine.push(now); allHits.push(now);
+  if (orderHits.size > 2000) orderHits.clear();
+  orderHits.set(ip, mine);
+  return false;
+}
+const recentOrders = new Map();  // oid -> { no, sent, job }
+const line1 = (v, max) => str(v, max).replace(/\s+/g, " ");
+async function placeOrder(b) {
+  const bad = () => { throw Object.assign(new Error("Buyurtma noto'g'ri"), { status: 400 }); };
+  if (!b || typeof b.oid !== "string" || !/^[a-z0-9]{10,40}$/.test(b.oid) || !Array.isArray(b.items) || !b.items.length || b.items.length > 60) bad();
+  const old = recentOrders.get(b.oid);
+  if (old && old.sent) return { ok: true, no: old.no };
+  if (old && old.job) return old.job;
+
+  const table = line1(b.table, 4), name = line1(b.name, 60), phone = line1(b.phone, 24), note = line1(b.note, 300);
+  if (b.type === "table" ? !table : b.type === "pickup" ? !/^[+\d\s()-]+$/.test(phone) || phone.replace(/\D/g, "").length < 9 : true) bad();
+  const all = new Map(); menu.categories.forEach(c => c.items.forEach(it => all.set(it.id, it)));
+  const seen = new Set(); let sum = 0, changed = false; const lines = [];
+  for (const x of b.items) {
+    if (!x || !Number.isInteger(x.q) || x.q < 1 || x.q > 50 || seen.has(x.id)) bad();
+    seen.add(x.id);
+    const it = all.get(x.id);
+    if (!it || it.off) { changed = true; continue; }
+    sum += it.p * x.q;
+    lines.push(x.q + " × " + it.n.uz + " — " + som(it.p * x.q));
+  }
+  if (changed || sum !== b.sum) return { changed: true };     // narxni har doim server hisoblaydi
+
+  const o = old || { no: 0, sent: false, job: null };
+  if (!old) {
+    o.no = tg.seq = (tg.seq || 0) + 1;
+    recentOrders.set(b.oid, o);
+    if (recentOrders.size > 500) recentOrders.delete(recentOrders.keys().next().value);
+  }
+  const text = ["🔔 Yangi buyurtma №" + o.no, "", b.type === "table" ? "🍽 Stol: " + table : "🛍 Olib ketadi",
+    b.type === "pickup" && name ? "👤 " + name : "", b.type === "pickup" ? "📞 " + phone : "", "", ...lines, "", "💰 Jami: " + som(sum),
+    note ? "\n💬 " + note : ""].filter((s, i, a) => s || (i && a[i - 1])).join("\n").trim();
+  o.job = (async () => {
+    try { if (!old) await saveTg(); await tgSend(text); o.sent = true; return { ok: true, no: o.no }; }
+    finally { o.job = null; }
+  })();
+  return o.job;
+}
+const som = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+
 /* Menyu sahifasi: ma'lumot to'g'ridan-to'g'ri HTML ichiga qo'yiladi — sahifa bir zumda ochiladi */
 function renderIndex() {
-  if (pageCache && pageCache.version === menu.version) return pageCache;
-  const data = JSON.stringify(menu).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  if (pageCache && pageCache.version === menu.version && pageCache.orders === ordersOn()) return pageCache;
+  const data = JSON.stringify(publicMenu()).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   const html = indexTpl.replace('<script id="menu-data" type="application/json"></script>',
     () => '<script id="menu-data" type="application/json">' + data + "</script>");
-  pageCache = { version: menu.version, html, gz: zlib.gzipSync(html) };
+  pageCache = { version: menu.version, orders: ordersOn(), html, gz: zlib.gzipSync(html) };
   return pageCache;
 }
 
@@ -266,7 +362,7 @@ async function handle(req, res) {
     return send(req, res, 200, adminHtml, "text/html; charset=utf-8", {
       "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex, nofollow" });
   }
-  if (isGet && (p === "/api/menu" || p === "/menu.json")) return json(req, res, 200, menu);
+  if (isGet && (p === "/api/menu" || p === "/menu.json")) return json(req, res, 200, publicMenu());
   if (isGet && p.startsWith("/uploads/")) {
     const name = p.slice(9);
     if (!/^[a-f0-9]{16,40}\.(?:jpg|png|webp)$/.test(name)) return send(req, res, 404, "Topilmadi", "text/plain; charset=utf-8");
@@ -284,6 +380,20 @@ async function handle(req, res) {
     } catch (e) { return send(req, res, 404, "Topilmadi", "text/plain; charset=utf-8"); }
   }
   if (isGet && p === "/robots.txt") return send(req, res, 200, "User-agent: *\nDisallow: /admin\n", "text/plain; charset=utf-8");
+
+  // Mijoz buyurtmasi -> Telegram
+  if (p === "/api/order" && req.method === "POST") {
+    if (!ordersOn()) return json(req, res, 503, { error: "Buyurtma qabul qilish yoqilmagan" });
+    const body = await readBody(req, 32 * 1024);
+    if (orderLimited(clientIp(req))) return json(req, res, 429, { error: "Juda ko'p urinish" });
+    let out;
+    try { out = await placeOrder(body); } catch (e) {
+      if (e.status) throw e;
+      console.error("Buyurtma Telegram'ga yuborilmadi:", e.message);
+      return json(req, res, 502, { error: "Buyurtma yuborilmadi" });
+    }
+    return out.changed ? json(req, res, 409, { error: "Menyu o'zgargan", menu: publicMenu() }) : json(req, res, 200, out);
+  }
 
   // Admin API
   if (p === "/api/login" && req.method === "POST") {
@@ -305,6 +415,28 @@ async function handle(req, res) {
       return (await checkToken(req)) ? json(req, res, 200, { ok: true, persistent: isPersistent() }) : json(req, res, 401, { error: "Qaytadan kiring" });
     }
     if (!(await checkToken(req))) return json(req, res, 401, { error: "Qaytadan kiring" });
+
+    // Telegram botni ulash
+    if (p === "/api/telegram" && isGet) {
+      if (!TG_TOKEN) return json(req, res, 200, { token: false });
+      try { return json(req, res, 200, { token: true, bot: (await tgCall("getMe")).username, chat: tg.chat || null }); }
+      catch (e) { return json(req, res, 200, { token: true, chat: tg.chat || null, error: e.tg ? "Token noto'g'ri: " + e.message : e.message }); }
+    }
+    if (p.startsWith("/api/telegram/") && req.method === "POST") {
+      if (!TG_TOKEN) return json(req, res, 503, { error: "TELEGRAM_BOT_TOKEN sozlanmagan" });
+      const body = await readBody(req, 4096);
+      try {
+        if (p === "/api/telegram/find") return json(req, res, 200, { chats: await tgFindChats() });
+        if (p === "/api/telegram/link") {
+          const c = tgFound.get(body.id);
+          if (!c) return json(req, res, 400, { error: "Chat topilmadi. Qaytadan qidiring" });
+          await tgCall("sendMessage", { chat_id: c.id, text: "✅ Milliy Taomlar ulandi. Buyurtmalar shu yerga keladi." });
+          tg.chat = { id: c.id, title: c.title }; await saveTg();
+          return json(req, res, 200, { ok: true });
+        }
+        if (p === "/api/telegram/unlink") { delete tg.chat; await saveTg(); return json(req, res, 200, { ok: true }); }
+      } catch (e) { return json(req, res, 502, { error: e.message }); }
+    }
 
     if (p === "/api/menu" && req.method === "PUT") {
       const body = await readBody(req);

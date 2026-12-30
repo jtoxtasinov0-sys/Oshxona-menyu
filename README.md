@@ -2,7 +2,7 @@
 
 NFC stiker va QR kod orqali telefonda ochiladigan restoran menyusi + **admin panel**.
 
-- 4 til: **o’zbekcha** (asosiy), русский, 한국어, English. Tanlangan til eslab qolinadi
+- 3 til: **o’zbekcha** (asosiy), русский, English. Tanlangan til eslab qolinadi
 - Dizayn: och qog’oz fon, palma barglari, yashil va sariq doiralar, ingichka ramkadan chiqib turgan likopchalar
 - Telefon, planshet va kompyuter ekraniga moslashadi
 - Narxlar O’zbekiston so’mida
@@ -30,7 +30,6 @@ NFC stiker va QR kod orqali telefonda ochiladigan restoran menyusi + **admin pan
 | **Admin panel** | https://milliytaomlar.hanustoz.tech/admin |
 | GitHub Pages (zaxira, admin paneldagi o’zgarishlar bu yerda ko’rinmaydi) | https://jtoxtasinov0-sys.github.io/Oshxona-menyu/ |
 | Ruscha ochish | `...?lang=ru` |
-| Koreyscha ochish | `...?lang=ko` |
 | Inglizcha ochish | `...?lang=en` |
 
 ## Chop etish uchun fayllar (`chop-etish/`)
@@ -87,6 +86,17 @@ Repoda tayyor `Dockerfile` bor (Node.js 22) — Dokploy uni o’zi yig’ib ishg
 3. Yuqoridagi **Deploy** tugmasini bosing. So’ng https://milliytaomlar.hanustoz.tech/admin ni oching.
 
 Domen sozlamasi o’zgarmaydi (Container Port = `80`).
+
+### Buyurtmalarni Telegram botga ulash
+
+1. Telegram’da **@BotFather** → `/newbot` → nom va `..._bot` bilan tugaydigan username. BotFather bergan tokenni nusxalang.
+   Token — maxfiy: hech kimga yubormang, GitHub’ga yozmang. Oshkor bo’lsa, BotFather’da `/revoke`.
+2. Dokploy → `menyu` → **Environment** → yangi qator `TELEGRAM_BOT_TOKEN=token` → **Save** → **Deploy**.
+3. Botga `/start` yozing yoki uni xodimlar guruhiga qo’shing.
+4. `/admin` → pastda **Telegram bot: buyurtmalar** → **Chatni topish** → chatni tanlang.
+
+Chat ulanmaguncha saytda buyurtma tugmalari ko’rinmaydi. **Uzish** tugmasi buyurtma qabul qilishni to’xtatadi.
+Tanlangan chat `/app/data/telegram.json` da saqlanadi. GitHub Pages zaxira nusxasida buyurtma ishlamaydi.
 
 ### Noldan joylash
 
