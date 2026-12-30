@@ -232,6 +232,8 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
   .ed-ft .btn-pri{flex:0 0 260px;margin-left:auto}
   .x:hover{background:rgba(255,255,255,.22)}
 }
+.tg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tg-row b{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -525,30 +527,37 @@ details.more h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.14
 
   /* ---------- Telegram bot ---------- */
   const tgBody = $("#tgBody");
+  let tgLinked = [];
   async function loadTg(){
     try {
       const s = await api("GET", "/api/telegram");
       const bot = s.bot ? '<b>@' + esc(s.bot) + '</b>' : "bot";
       tgBody.innerHTML = !s.token
         ? '<div class="msg info">Bot tokeni kiritilmagan. Dokploy → <b>Environment</b> bo’limiga <b>TELEGRAM_BOT_TOKEN=…</b> qatorini qo’shib, saqlang va <b>Deploy</b> qiling.</div>'
-        : (s.error ? '<div class="msg err" style="margin-bottom:12px">' + esc(s.error) + '</div>' : "") + (s.chat
-          ? '<p>✅ Ulangan: ' + bot + ' → <b>' + esc(s.chat.title) + '</b>. Mijozlar saytdan buyurtma bera oladi.</p><button class="btn btn-danger" type="button" data-tg="unlink">Uzish (buyurtmani to’xtatish)</button>'
-          : '<p>Telegram’da ' + bot + ' ga <b>/start</b> deb yozing yoki botni xodimlar guruhiga qo’shing. Keyin tugmani bosing.</p><button class="btn btn-pri" type="button" data-tg="find">Chatni topish</button><div id="tgChats" style="display:grid;gap:8px;margin-top:12px"></div>');
+        : (s.error ? '<div class="msg err" style="margin-bottom:12px">' + esc(s.error) + '</div>' : "") +
+          (s.chats.length
+            ? '<p>✅ ' + bot + ' ulangan. Har bir buyurtma quyidagilarning hammasiga boradi:</p>' + s.chats.map(c =>
+                '<div class="tg-row"><b>' + esc(c.title) + '</b><button class="btn btn-danger" type="button" data-tg="unlink" data-id="' + c.id + '" data-last="' + (s.chats.length === 1 ? 1 : "") + '" aria-label="' + esc(c.title) + ' — uzish">Uzish</button></div>').join("") +
+              '<p style="margin-top:16px"><b>Yana odam qo’shish:</b> o’sha odam Telegram’da ' + bot + ' ga <b>/start</b> deb yozsin, keyin tugmani bosing.</p>'
+            : '<p>Telegram’da ' + bot + ' ga <b>/start</b> deb yozing yoki botni xodimlar guruhiga qo’shing. Keyin tugmani bosing.</p>') +
+          '<button class="btn btn-pri" type="button" data-tg="find">' + (s.chats.length ? "Yangi odamni topish" : "Chatni topish") + '</button><div id="tgChats" style="display:grid;gap:8px;margin-top:12px"></div>';
+      tgLinked = (s.chats || []).map(c => c.id);
     } catch (e) { tgBody.innerHTML = '<div class="msg err">' + esc(e.message) + '</div>'; }
   }
   tgBody.addEventListener("click", async e => {
     const b = e.target.closest("[data-tg]");
     if (!b) return;
     const act = b.dataset.tg;
-    if (act === "unlink" && !confirm("Bot uzilsinmi? Mijozlar saytdan buyurtma bera olmay qoladi.")) return;
+    if (act === "unlink" && !confirm(b.dataset.last ? "Bu oxirgi ulangan chat. Uzilsa, mijozlar saytdan buyurtma bera olmay qoladi. Uzilsinmi?" : "Uzilsinmi? Buyurtmalar bu chatga bormay qoladi.")) return;
     b.disabled = true;
     try {
-      const r = await api("POST", "/api/telegram/" + act, act === "link" ? { id: Number(b.dataset.id) } : {});
+      const r = await api("POST", "/api/telegram/" + act, act === "find" ? {} : { id: Number(b.dataset.id) });
       if (act === "find") {
-        $("#tgChats").innerHTML = r.chats.length
-          ? '<p style="margin:0">Buyurtmalar qayerga kelsin? O’zingizniki yoki xodimlar guruhini tanlang:</p>' + r.chats.map(c => '<button class="btn" type="button" data-tg="link" data-id="' + c.id + '">' + (c.group ? "👥 " : "👤 ") + esc(c.title) + '</button>').join("")
-          : '<div class="msg info">Chat topilmadi. Botga /start deb yozib, yana bosing.</div>';
-      } else { toast(act === "link" ? "Bot ulandi ✓ Telegram’ni tekshiring" : "Bot uzildi"); await loadTg(); }
+        const fresh = r.chats.filter(c => !tgLinked.includes(c.id));
+        $("#tgChats").innerHTML = fresh.length
+          ? '<p style="margin:0">Buyurtmalar kimga borsin? Tanlang:</p>' + fresh.map(c => '<button class="btn" type="button" data-tg="link" data-id="' + c.id + '">' + (c.group ? "👥 " : "👤 ") + esc(c.title) + '</button>').join("")
+          : '<div class="msg info">Yangi chat topilmadi. O’sha odam botga /start deb yozsin, keyin yana bosing.</div>';
+      } else { toast(act === "link" ? "Ulandi ✓ Telegram’ni tekshiring" : "Uzildi"); await loadTg(); }
     } catch (err) { toast(err.message, true); }
     b.disabled = false;
   });

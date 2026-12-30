@@ -156,7 +156,9 @@ async function init() {
     await saveMenu();
   }
   await toSom();
-  try { tg = Object.assign({ seq: 0 }, JSON.parse(await fsp.readFile(TG_FILE, "utf8"))); }
+  try { tg = Object.assign({ seq: 0 }, JSON.parse(await fsp.readFile(TG_FILE, "utf8")));
+    if (!Array.isArray(tg.chats)) tg.chats = tg.chat ? [tg.chat] : [];     // eski fayl: bitta chat
+    delete tg.chat; }
   catch (e) { if (e.code !== "ENOENT") console.error("telegram.json o'qilmadi:", e.message); }
   indexTpl = await fsp.readFile(path.join(ROOT, "index.html"), "utf8");
   adminHtml = await fsp.readFile(path.join(ROOT, "admin.html"), "utf8");
@@ -228,9 +230,10 @@ function readBody(req, max = MAX_BODY) {
 const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
 const TG_API = process.env.TELEGRAM_API || "https://api.telegram.org";
 const TG_FILE = path.join(DATA_DIR, "telegram.json");
-let tg = { seq: 0 };             // { chat: { id, title }, seq }
+let tg = { seq: 0, chats: [] };  // { chats: [{ id, title }], seq } — buyurtma hammasiga boradi
+const TG_MAX = 10;
 let tgFound = new Map();         // admin panelda topilgan chatlar
-const ordersOn = () => !!(TG_TOKEN && tg.chat);
+const ordersOn = () => !!(TG_TOKEN && tg.chats.length);
 const publicMenu = () => Object.assign({}, menu, { orders: ordersOn() });
 let tgSaving = Promise.resolve();
 function saveTg() { const d = JSON.stringify(tg); return (tgSaving = tgSaving.catch(() => {}).then(() => writeAtomic(TG_FILE, d))); }
@@ -244,14 +247,21 @@ async function tgCall(method, body) {
   if (!d.ok) throw Object.assign(new Error(d.description || "Telegram xatosi"), { tg: d });
   return d.result;
 }
-async function tgSend(text) {
-  try { return await tgCall("sendMessage", { chat_id: tg.chat.id, text }); }
+async function tgSendTo(chat, text) {
+  try { return await tgCall("sendMessage", { chat_id: chat.id, text }); }
   catch (e) {
     const to = e.tg && e.tg.parameters && e.tg.parameters.migrate_to_chat_id;   // guruh superguruhga aylangan
     if (!to) throw e;
-    tg.chat.id = to; await saveTg();
+    chat.id = to; await saveTg();
     return tgCall("sendMessage", { chat_id: to, text });
   }
+}
+/* Hammaga yuboradi. Kamida bittasiga yetib borsa — buyurtma qabul qilingan hisoblanadi */
+async function tgSend(text) {
+  const res = await Promise.allSettled(tg.chats.map(c => tgSendTo(c, text)));
+  const bad = res.filter(r => r.status === "rejected");
+  if (bad.length === res.length) throw bad.length ? bad[0].reason : new Error("Chat ulanmagan");
+  bad.forEach(r => console.error("Bitta qabul qiluvchiga yuborilmadi:", r.reason.message));
 }
 async function tgFindChats() {
   const found = new Map();
@@ -419,8 +429,8 @@ async function handle(req, res) {
     // Telegram botni ulash
     if (p === "/api/telegram" && isGet) {
       if (!TG_TOKEN) return json(req, res, 200, { token: false });
-      try { return json(req, res, 200, { token: true, bot: (await tgCall("getMe")).username, chat: tg.chat || null }); }
-      catch (e) { return json(req, res, 200, { token: true, chat: tg.chat || null, error: e.tg ? "Token noto'g'ri: " + e.message : e.message }); }
+      try { return json(req, res, 200, { token: true, bot: (await tgCall("getMe")).username, chats: tg.chats }); }
+      catch (e) { return json(req, res, 200, { token: true, chats: tg.chats, error: e.tg ? "Token noto'g'ri: " + e.message : e.message }); }
     }
     if (p.startsWith("/api/telegram/") && req.method === "POST") {
       if (!TG_TOKEN) return json(req, res, 503, { error: "TELEGRAM_BOT_TOKEN sozlanmagan" });
@@ -430,11 +440,14 @@ async function handle(req, res) {
         if (p === "/api/telegram/link") {
           const c = tgFound.get(body.id);
           if (!c) return json(req, res, 400, { error: "Chat topilmadi. Qaytadan qidiring" });
+          if (tg.chats.some(x => x.id === c.id)) return json(req, res, 400, { error: "Bu chat allaqachon ulangan" });
+          if (tg.chats.length >= TG_MAX) return json(req, res, 400, { error: "Ko'pi bilan " + TG_MAX + " ta qo'shish mumkin" });
           await tgCall("sendMessage", { chat_id: c.id, text: "✅ Milliy Taomlar ulandi. Buyurtmalar shu yerga keladi." });
-          tg.chat = { id: c.id, title: c.title }; await saveTg();
+          if (!tg.chats.some(x => x.id === c.id)) tg.chats.push({ id: c.id, title: c.title });
+          await saveTg();
           return json(req, res, 200, { ok: true });
         }
-        if (p === "/api/telegram/unlink") { delete tg.chat; await saveTg(); return json(req, res, 200, { ok: true }); }
+        if (p === "/api/telegram/unlink") { tg.chats = tg.chats.filter(x => x.id !== body.id); await saveTg(); return json(req, res, 200, { ok: true }); }
       } catch (e) { return json(req, res, 502, { error: e.message }); }
     }
 
