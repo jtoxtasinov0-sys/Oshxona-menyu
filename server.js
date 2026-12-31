@@ -237,13 +237,25 @@ const ordersOn = () => !!(TG_TOKEN && tg.chats.length);
 const publicMenu = () => Object.assign({}, menu, { orders: ordersOn() });
 let tgSaving = Promise.resolve();
 function saveTg() { const d = JSON.stringify(tg); return (tgSaving = tgSaving.catch(() => {}).then(() => writeAtomic(TG_FILE, d))); }
+/* Node standart holda har bir IP manzilga 250 ms beradi — uzoqdagi serverdan Telegram'ga bu yetmasligi mumkin */
+require("net").setDefaultAutoSelectFamilyAttemptTimeout(3000);
+const NOT_SENT = ["ETIMEDOUT", "ECONNREFUSED", "ENETUNREACH", "EHOSTUNREACH", "EAI_AGAIN", "ENOTFOUND", "UND_ERR_CONNECT_TIMEOUT"];
 async function tgCall(method, body) {
-  let r, d;
-  try {
-    r = await fetch(TG_API + "/bot" + TG_TOKEN + "/" + method, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body || {}), signal: AbortSignal.timeout(10000) });
-    d = await r.json();
-  } catch (e) { throw new Error("Telegram bilan aloqa yo'q"); }     // xatoda token ko'rinib qolmasin
+  let d;
+  for (let n = 1; ; n++) {
+    try {
+      const r = await fetch(TG_API + "/bot" + TG_TOKEN + "/" + method, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}), signal: AbortSignal.timeout(12000) });
+      d = await r.json();
+      break;
+    } catch (e) {
+      // Ulanib bo'lmagan (so'rov yetib bormagan) bo'lsagina qayta uriniladi — xabar ikki marta ketmasin
+      const code = (e.cause && e.cause.code) || e.name;
+      console.error("Telegram " + method + ": " + code + " (" + n + "-urinish)");
+      if (n < 3 && NOT_SENT.includes(code)) { await new Promise(ok => setTimeout(ok, 700 * n)); continue; }
+      throw new Error("Telegram bilan aloqa yo'q (" + code + ")");     // xatoda token ko'rinib qolmasin
+    }
+  }
   if (!d.ok) throw Object.assign(new Error(d.description || "Telegram xatosi"), { tg: d });
   return d.result;
 }
