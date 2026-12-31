@@ -95,6 +95,8 @@ Domen sozlamasi o’zgarmaydi (Container Port = `80`).
 3. Botga `/start` yozing yoki uni xodimlar guruhiga qo’shing.
 4. `/admin` → pastda **Telegram bot: buyurtmalar** → **Chatni topish** → chatni tanlang.
 
+Yana odam qo’shish: u ham botga `/start` yozadi, so’ng admin panelda **Yangi odamni topish** → ismini tanlang (10 tagacha). Buyurtma hammasiga boradi.
+
 Chat ulanmaguncha saytda buyurtma tugmalari ko’rinmaydi. **Uzish** tugmasi buyurtma qabul qilishni to’xtatadi.
 Tanlangan chat `/app/data/telegram.json` da saqlanadi. GitHub Pages zaxira nusxasida buyurtma ishlamaydi.
 
