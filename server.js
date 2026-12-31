@@ -244,8 +244,9 @@ async function tgCall(method, body) {
   let d;
   for (let n = 1; ; n++) {
     try {
-      const r = await fetch(TG_API + "/bot" + TG_TOKEN + "/" + method, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body || {}), signal: AbortSignal.timeout(12000) });
+      const form = body instanceof FormData;      // rasmli xabar
+      const r = await fetch(TG_API + "/bot" + TG_TOKEN + "/" + method, { method: "POST", headers: form ? {} : { "Content-Type": "application/json" },
+        body: form ? body : JSON.stringify(body || {}), signal: AbortSignal.timeout(form ? 25000 : 12000) });
       d = await r.json();
       break;
     } catch (e) {
@@ -259,18 +260,65 @@ async function tgCall(method, body) {
   if (!d.ok) throw Object.assign(new Error(d.description || "Telegram xatosi"), { tg: d });
   return d.result;
 }
-async function tgSendTo(chat, text) {
-  try { return await tgCall("sendMessage", { chat_id: chat.id, text }); }
+const tgFileIds = new Map();      // rasm -> Telegram file_id (bir marta yuklanadi, keyin shu id bilan ketadi)
+/* Taom rasmi: admin yuklagan fayl, tayyor rasm (img/tg/<id>.jpg) yoki Pexels havolasi */
+async function tgPhoto(img) {
+  const id = img && String(img.id || img);
+  if (!id) return null;
+  if (tgFileIds.has(id)) return { id, ref: tgFileIds.get(id) };
+  try {
+    if (UPLOAD_RE.test(id)) return { id, file: await fsp.readFile(path.join(UPLOAD_DIR, path.basename(id))) };
+    if (/^\d+$/.test(id)) {
+      try { return { id, file: await fsp.readFile(path.join(__dirname, "img", "tg", id + ".jpg")) }; }
+      catch (e) { return { id, ref: "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=1000" }; }
+    }
+  } catch (e) { console.error("Buyurtma rasmi o'qilmadi:", e.message); }
+  return null;
+}
+/* Rasm(lar) va tagida matn: bitta rasm — sendPhoto, 2–10 ta — albom */
+async function tgSendPhotos(chatId, photos, caption) {
+  const f = new FormData();
+  f.append("chat_id", String(chatId));
+  const media = photos.map((p, i) => {
+    if (p.file) f.append("p" + i, new Blob([p.file]), "taom" + i + ".jpg");
+    return Object.assign({ type: "photo", media: p.file ? "attach://p" + i : p.ref }, i ? {} : { caption });
+  });
+  let sent;
+  if (photos.length === 1) {
+    f.append("photo", media[0].media); f.append("caption", caption);
+    sent = [await tgCall("sendPhoto", f)];
+  } else {
+    f.append("media", JSON.stringify(media));
+    sent = await tgCall("sendMediaGroup", f);
+  }
+  sent.forEach((m, i) => { const s = m && m.photo; if (s && s.length && photos[i]) tgFileIds.set(photos[i].id, s[s.length - 1].file_id); });
+}
+async function tgSendTo(chat, text, photos) {
+  const go = async id => {
+    if (photos.length) {
+      try {
+        if (text.length <= 1000) return await tgSendPhotos(id, photos, text);
+        await tgSendPhotos(id, photos, text.split("\n")[0]);      // uzun buyurtma: rasm tagiga sig'maydi, matn alohida
+      } catch (e) {
+        if (e.tg && e.tg.parameters && e.tg.parameters.migrate_to_chat_id) throw e;
+        console.error("Rasm yuborilmadi, buyurtma matn bilan ketadi:", e.message);
+      }
+    }
+    return tgCall("sendMessage", { chat_id: id, text });
+  };
+  try { return await go(chat.id); }
   catch (e) {
     const to = e.tg && e.tg.parameters && e.tg.parameters.migrate_to_chat_id;   // guruh superguruhga aylangan
     if (!to) throw e;
     chat.id = to; await saveTg();
-    return tgCall("sendMessage", { chat_id: to, text });
+    return go(to);
   }
 }
 /* Hammaga yuboradi. Kamida bittasiga yetib borsa — buyurtma qabul qilingan hisoblanadi */
-async function tgSend(text) {
-  const res = await Promise.allSettled(tg.chats.map(c => tgSendTo(c, text)));
+async function tgSend(text, imgs) {
+  const uniq = [...new Map(imgs.filter(Boolean).map(x => [String(x.id || x), x])).values()].slice(0, 10);
+  const photos = (await Promise.all(uniq.map(tgPhoto))).filter(Boolean);
+  const res = await Promise.allSettled(tg.chats.map(c => tgSendTo(c, text, photos)));
   const bad = res.filter(r => r.status === "rejected");
   if (bad.length === res.length) throw bad.length ? bad[0].reason : new Error("Chat ulanmagan");
   bad.forEach(r => console.error("Bitta qabul qiluvchiga yuborilmadi:", r.reason.message));
@@ -311,14 +359,15 @@ async function placeOrder(b) {
   const table = line1(b.table, 4), name = line1(b.name, 60), phone = line1(b.phone, 24), note = line1(b.note, 300);
   if (b.type === "table" ? !table : b.type === "pickup" ? !/^[+\d\s()-]+$/.test(phone) || phone.replace(/\D/g, "").length < 9 : true) bad();
   const all = new Map(); menu.categories.forEach(c => c.items.forEach(it => all.set(it.id, it)));
-  const seen = new Set(); let sum = 0, changed = false; const lines = [];
+  const seen = new Set(); let sum = 0, changed = false; const lines = [], imgs = [];
   for (const x of b.items) {
     if (!x || !Number.isInteger(x.q) || x.q < 1 || x.q > 50 || seen.has(x.id)) bad();
     seen.add(x.id);
     const it = all.get(x.id);
     if (!it || it.off) { changed = true; continue; }
     sum += it.p * x.q;
-    lines.push(x.q + " × " + it.n.uz + " — " + som(it.p * x.q));
+    lines.push((b.items.length > 1 ? lines.length + 1 + ". " : "") + it.n.uz + "\n     " + x.q + " × " + som(it.p) + " = " + som(it.p * x.q));
+    imgs.push(it.img);
   }
   if (changed || sum !== b.sum) return { changed: true };     // narxni har doim server hisoblaydi
 
@@ -332,7 +381,7 @@ async function placeOrder(b) {
     b.type === "pickup" && name ? "👤 " + name : "", b.type === "pickup" ? "📞 " + phone : "", "", ...lines, "", "💰 Jami: " + som(sum),
     note ? "\n💬 " + note : ""].filter((s, i, a) => s || (i && a[i - 1])).join("\n").trim();
   o.job = (async () => {
-    try { if (!old) await saveTg(); await tgSend(text); o.sent = true; return { ok: true, no: o.no }; }
+    try { if (!old) await saveTg(); await tgSend(text, imgs); o.sent = true; return { ok: true, no: o.no }; }
     finally { o.job = null; }
   })();
   return o.job;

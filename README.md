@@ -97,6 +97,8 @@ Domen sozlamasi o’zgarmaydi (Container Port = `80`).
 
 Yana odam qo’shish: u ham botga `/start` yozadi, so’ng admin panelda **Yangi odamni topish** → ismini tanlang (10 tagacha). Buyurtma hammasiga boradi.
 
+Buyurtma taom rasmlari bilan keladi (`img/tg/<id>.jpg` yoki admin yuklagan rasm); rasm ketmasa, matnning o’zi boradi.
+
 Chat ulanmaguncha saytda buyurtma tugmalari ko’rinmaydi. **Uzish** tugmasi buyurtma qabul qilishni to’xtatadi.
 Tanlangan chat `/app/data/telegram.json` da saqlanadi. GitHub Pages zaxira nusxasida buyurtma ishlamaydi.
 
